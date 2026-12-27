@@ -1,0 +1,6 @@
+{
+  "name": "lab-check-survivor-douyin",
+  "private": true,
+  "type": "commonjs",
+  "description": "查岗幸存者 · 抖音小游戏工程（CommonJS，tt API）"
+}

@@ -1,0 +1,21 @@
+<view class="root">
+  <canvas
+    type="2d"
+    id="gameCanvas"
+    class="game-canvas"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  ></canvas>
+
+  <view class="rotate-tip" wx:if="{{portrait}}">
+    <view class="phone"></view>
+    <text>请横屏游玩《查岗幸存者》</text>
+    <text class="sub">拖动任意位置移动 · 点击卡片选能力</text>
+  </view>
+
+  <view class="loading" wx:if="{{!ready && !portrait}}">
+    <text>正在加载实验室…</text>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# WorkBuddy local state
+.workbuddy/
+.wbapp_*.genie
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

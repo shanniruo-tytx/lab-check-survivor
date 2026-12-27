@@ -1,0 +1,8 @@
+{
+  "appid": "ttYOUR_APPID_HERE",
+  "projectname": "查岗幸存者",
+  "description": "查岗幸存者 · 原创2D俯视角像素弹幕生存小游戏（纯广告 IAA）",
+  "setting": {
+    "es6": true
+  }
+}
