@@ -1,1 +1,57 @@
-IiIi5omT5YyF44CK5p+l5bKX5bm45a2Y6ICF44CL6L2v6JGX55Sz5oql5p2Q5paZ77yM5L6b5aSW6YOo5Luj55CG77yI5aaCIENvZGV477yJ57un57ut5aGr5YaZ5LiO5o+Q5Lqk44CCIiIiCmltcG9ydCBqc29uCmltcG9ydCB6aXBmaWxlCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKUk9PVCA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQucGFyZW50ClNVQk1JVCA9IFJPT1QgLyAnZG91eWluJyAvICdzdWJtaXQnCk9VVCA9IFNVQk1JVCAvICfmn6XlspflubjlrZjogIVf6L2v6JGX55Sz5oql5YyFLnppcCcKCkVOVFJJRVMgPSBbCiAgICAoU1VCTUlUIC8gJ1JFQURNRV9GT1JfQ09ERVgubWQnLCAnUkVBRE1FX0ZPUl9DT0RFWC5tZCcpLAogICAgKFNVQk1JVCAvICfmj5DnpLror41f57uZQ29kZXgubWQnLCAn5o+Q56S66K+NX+e7mUNvZGV4Lm1kJyksCiAgICAoU1VCTUlUIC8gJ2FwcGxpY2F0aW9uX2ZpZWxkcy5qc29uJywgJ2FwcGxpY2F0aW9uX2ZpZWxkcy5qc29uJyksCiAgICAoU1VCTUlUIC8gJ+i9r+iRl1/mupDnqIvluo8ucGRmJywgJ21hdGVyaWFscy/ova/okZdf5rqQ56iL5bqPLnBkZicpLAogICAgKFNVQk1JVCAvICfova/okZdf5pON5L2c6K+05piO5LmmLnBkZicsICdtYXRlcmlhbHMv6L2v6JGXX+aTjeS9nOivtOaYjuS5pi5wZGYnKSwKICAgIChTVUJNSVQgLyAn6L2v6JGXX+a6kOeoi+W6jy50eHQnLCAnbWF0ZXJpYWxzL+i9r+iRl1/mupDnqIvluo8udHh0JyksCiAgICAoU1VCTUlUIC8gJ+i9r+iRl1/mk43kvZzor7TmmI7kuaYubWQnLCAnbWF0ZXJpYWxzL+i9r+iRl1/mk43kvZzor7TmmI7kuaYubWQnKSwKICAgIChTVUJNSVQgLyAnaWRlbnRpdHkv6Lqr5Lu96K+BX+S6uuWDj+mdoi5qcGcnLCAnbWF0ZXJpYWxzL+i6q+S7veivgV/kurrlg4/pnaIuanBnJyksCiAgICAoU1VCTUlUIC8gJ2lkZW50aXR5L+i6q+S7veivgV/lm73lvr3pnaIuanBnJywgJ21hdGVyaWFscy/ouqvku73or4Ff5Zu95b696Z2iLmpwZycpLAogICAgKFNVQk1JVCAvICfova/okZdf55Sz6K+36KGo5aGr5YaZ5a+554Wn6KGoLm1kJywgJ2RvY3Mv6L2v6JGXX+eUs+ivt+ihqOWhq+WGmeWvueeFp+ihqC5tZCcpLAogICAgKFNVQk1JVCAvICfova/okZfnlLPmiqXmjIfljZcubWQnLCAnZG9jcy/ova/okZfnlLPmiqXmjIfljZcubWQnKSwKICAgIChTVUJNSVQgLyAn6Ieq5a6h6Ieq5p+l5oql5ZGKX+iNieeovy5tZCcsICdkb2NzL+iHquWuoeiHquafpeaKpeWRil/ojYnnqL8ubWQnKSwKICAgIChTVUJNSVQgLyAn5oqW6Z+z5o+Q5a6h5LiO5aSH5qGI5riF5Y2VLm1kJywgJ2RvY3Mv5oqW6Z+z5o+Q5a6h5LiO5aSH5qGI5riF5Y2VLm1kJyksCiAgICAoUk9PVCAvICd0b29scy9nZW5fY29weXJpZ2h0X3BkZnMucHknLCAndG9vbHMvZ2VuX2NvcHlyaWdodF9wZGZzLnB5JyksCiAgICAoUk9PVCAvICd0b29scy9nZW5fY29weXJpZ2h0X2RvY3MubWpzJywgJ3Rvb2xzL2dlbl9jb3B5cmlnaHRfZG9jcy5tanMnKSwKXQoKZGVmIG1haW4oKToKICAgIGZpZWxkcyA9IGpzb24ubG9hZHMoKFNVQk1JVCAvICdhcHBsaWNhdGlvbl9maWVsZHMuanNvbicpLnJlYWRfdGV4dChlbmNvZGluZz0ndXRmLTgnKSkKICAgIG1haW5fdGV4dCA9IGZpZWxkc1snbWFpbl9mdW5jdGlvbnNfdGV4dCddCiAgICBhc3NlcnQgbGVuKCcnLmpvaW4obWFpbl90ZXh0LnNwbGl0KCkpKSA9PSBmaWVsZHNbJ21haW5fZnVuY3Rpb25zX3RleHRfY2hhcl9jb3VudCddLCAn5Li76KaB5Yqf6IO95a2X5pWw5LiN5LiA6Ie0JwogICAgZm9yIHNyYywgXyBpbiBFTlRSSUVTOgogICAgICAgIGFzc2VydCBzcmMuZXhpc3RzKCksIGYn57y65bCR5paH5Lu2OiB7c3JjfScKCiAgICBpbXBvcnQgcHltdXBkZgogICAgZm9yIG5hbWUgaW4gKCfova/okZdf5rqQ56iL5bqPLnBkZicsICfova/okZdf5pON5L2c6K+05piO5LmmLnBkZicpOgogICAgICAgIGRvYyA9IHB5bXVwZGYub3BlbihTVUJNSVQgLyBuYW1lKQogICAgICAgIGZvb3QgPSBkb2NbLTFdLmdldF90ZXh0KCkKICAgICAgICBhc3NlcnQgJ+iRl+S9nOadg+S6uu+8muW8oOaBkua6kCcgaW4gZm9vdCwgZid7bmFtZX0g6aG16ISa57y65bCR5a6e5ZCNJwogICAgICAgIGFzc2VydCAnX19fX19fX19fX19fX19fX19fJyBub3QgaW4gZm9vdCwgZid7bmFtZX0g6aG16ISa5LuN5pyJ5Y2g5L2NJwogICAgICAgIGRvYy5jbG9zZSgpCgogICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoT1VULCAndycsIGNvbXByZXNzaW9uPXppcGZpbGUuWklQX0RFRkxBVEVELCBjb21wcmVzc2xldmVsPTkpIGFzIHo6CiAgICAgICAgZm9yIHNyYywgYXJjIGluIEVOVFJJRVM6CiAgICAgICAgICAgIGluZm8gPSB6aXBmaWxlLlppcEluZm8oJ+afpeWyl+W5uOWtmOiAhV/ova/okZfnlLPmiqXljIUvJyArIGFyYykKICAgICAgICAgICAgaW5mby5jb21wcmVzc190eXBlID0gemlwZmlsZS5aSVBfREVGTEFURUQKICAgICAgICAgICAgaW5mby5mbGFnX2JpdHMgfD0gMHg4MDAgICMgVVRGLTgg5paH5Lu25ZCN5qCH5b+X77yM5YW85a65IFdpbmRvd3MgLyBtYWNPUwogICAgICAgICAgICB6LndyaXRlc3RyKGluZm8sIHNyYy5yZWFkX2J5dGVzKCkpCgogICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoT1VUKSBhcyB6OgogICAgICAgIGFzc2VydCB6LnRlc3R6aXAoKSBpcyBOb25lLCAn5Y6L57yp5YyFIENSQyDmoKHpqozlpLHotKUnCiAgICAgICAgbmFtZXMgPSB6Lm5hbWVsaXN0KCkKICAgICAgICBhc3NlcnQgbGVuKG5hbWVzKSA9PSBsZW4oRU5UUklFUykKICAgIHByaW50KGYnemlwOiB7T1VULm5hbWV9LCB7bGVuKEVOVFJJRVMpfSBmaWxlcywge09VVC5zdGF0KCkuc3Rfc2l6ZSAvIDEwMjQ6LjFmfSBLaUInKQoKaWYgX19uYW1lX18gPT0gJ19fbWFpbl9fJzoKICAgIG1haW4oKQo=
+"""打包《查岗幸存者》软著申报材料，供外部代理（如 Codex）继续填写与提交。"""
+import json
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SUBMIT = ROOT / 'douyin' / 'submit'
+OUT = SUBMIT / '查岗幸存者_软著申报包.zip'
+
+ENTRIES = [
+    (SUBMIT / 'README_FOR_CODEX.md', 'README_FOR_CODEX.md'),
+    (SUBMIT / '提示词_给Codex.md', '提示词_给Codex.md'),
+    (SUBMIT / 'application_fields.json', 'application_fields.json'),
+    (SUBMIT / '软著_源程序.pdf', 'materials/软著_源程序.pdf'),
+    (SUBMIT / '软著_操作说明书.pdf', 'materials/软著_操作说明书.pdf'),
+    (SUBMIT / '软著_源程序.txt', 'materials/软著_源程序.txt'),
+    (SUBMIT / '软著_操作说明书.md', 'materials/软著_操作说明书.md'),
+    (SUBMIT / 'identity/身份证_人像面.jpg', 'materials/身份证_人像面.jpg'),
+    (SUBMIT / 'identity/身份证_国徽面.jpg', 'materials/身份证_国徽面.jpg'),
+    (SUBMIT / '软著_申请表填写对照表.md', 'docs/软著_申请表填写对照表.md'),
+    (SUBMIT / '软著申报指南.md', 'docs/软著申报指南.md'),
+    (SUBMIT / '自审自查报告_草稿.md', 'docs/自审自查报告_草稿.md'),
+    (SUBMIT / '抖音提审与备案清单.md', 'docs/抖音提审与备案清单.md'),
+    (ROOT / 'tools/gen_copyright_pdfs.py', 'tools/gen_copyright_pdfs.py'),
+    (ROOT / 'tools/gen_copyright_docs.mjs', 'tools/gen_copyright_docs.mjs'),
+]
+
+def main():
+    fields = json.loads((SUBMIT / 'application_fields.json').read_text(encoding='utf-8'))
+    main_text = fields['main_functions_text']
+    assert len(''.join(main_text.split())) == fields['main_functions_text_char_count'], '主要功能字数不一致'
+    for src, _ in ENTRIES:
+        assert src.exists(), f'缺少文件: {src}'
+
+    import pymupdf
+    for name in ('软著_源程序.pdf', '软著_操作说明书.pdf'):
+        doc = pymupdf.open(SUBMIT / name)
+        foot = doc[-1].get_text()
+        assert '著作权人：张恒源' in foot, f'{name} 页脚缺少实名'
+        assert '__________________' not in foot, f'{name} 页脚仍有占位'
+        doc.close()
+
+    with zipfile.ZipFile(OUT, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for src, arc in ENTRIES:
+            info = zipfile.ZipInfo('查岗幸存者_软著申报包/' + arc)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.flag_bits |= 0x800  # UTF-8 文件名标志，兼容 Windows / macOS
+            z.writestr(info, src.read_bytes())
+
+    with zipfile.ZipFile(OUT) as z:
+        assert z.testzip() is None, '压缩包 CRC 校验失败'
+        names = z.namelist()
+        assert len(names) == len(ENTRIES)
+    print(f'zip: {OUT.name}, {len(ENTRIES)} files, {OUT.stat().st_size / 1024:.1f} KiB')
+
+if __name__ == '__main__':
+    main()

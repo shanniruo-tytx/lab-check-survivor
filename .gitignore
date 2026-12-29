@@ -1,1 +1,31 @@
-IyBEZXBlbmRlbmNpZXMgJiBidWlsZCBvdXRwdXQKbm9kZV9tb2R1bGVzLwpkaXN0Lwp0ZXN0LXJlc3VsdHMvCnBsYXl3cmlnaHQtcmVwb3J0LwoKIyBXb3JrQnVkZHkgbG9jYWwgc3RhdGUKLndvcmtidWRkeS8KLndiYXBwXyouZ2VuaWUKCiMgT1MgLyBlZGl0b3IgLyBsb2dzCi5EU19TdG9yZQpUaHVtYnMuZGIKKi5sb2cKLmlkZWEvCi52c2NvZGUvCgojIFNlbnNpdGl2ZSBpZGVudGl0eSBhc3NldHMsIGNvcHlyaWdodCBzdWJtaXNzaW9uIG1hdGVyaWFscyAmIEUyRSBzY3JlZW5zaG90cwpkb3V5aW4vc3VibWl0L2lkZW50aXR5Lwpkb3V5aW4vc3VibWl0LyouemlwCmRvdXlpbi9zdWJtaXQvKi5wZGYKZG91eWluL3N1Ym1pdC9hcHBsaWNhdGlvbl9maWVsZHMuanNvbgpkb3V5aW4vc3VibWl0L1JFQURNRV9GT1JfQ09ERVgubWQKZG91eWluL3N1Ym1pdC/mj5DnpLror41f57uZQ29kZXgubWQKZG91eWluL3N1Ym1pdC/ova/okZdf55Sz6K+36KGo5aGr5YaZ5a+554Wn6KGoLm1kCmRvdXlpbi9zdWJtaXQv6L2v6JGX55Sz5oql5oyH5Y2XLm1kCmRvdXlpbi9zdWJtaXQv6L2v6JGXX+aTjeS9nOivtOaYjuS5pi5tZApkb3V5aW4vc3VibWl0L+i9r+iRl1/mupDnqIvluo8udHh0CmRvdXlpbi9zdWJtaXQv6Ieq5a6h6Ieq5p+l5oql5ZGKX+iNieeovy5tZApkb3V5aW4vc3VibWl0L+aKlumfs+aPkOWuoeS4juWkh+ahiOa4heWNlS5tZApxYS9zY3JlZW5zaG90cy8K
+# Dependencies & build output
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# WorkBuddy local state
+.workbuddy/
+.wbapp_*.genie
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Sensitive identity assets, copyright submission materials & E2E screenshots
+douyin/submit/identity/
+douyin/submit/*.zip
+douyin/submit/*.pdf
+douyin/submit/application_fields.json
+douyin/submit/README_FOR_CODEX.md
+douyin/submit/提示词_给Codex.md
+douyin/submit/软著_申请表填写对照表.md
+douyin/submit/软著申报指南.md
+douyin/submit/软著_操作说明书.md
+douyin/submit/软著_源程序.txt
+douyin/submit/自审自查报告_草稿.md
+douyin/submit/抖音提审与备案清单.md
+qa/screenshots/

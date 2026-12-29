@@ -1,1 +1,94 @@
-aW1wb3J0IHsgZXhwZWN0LCB0ZXN0IH0gZnJvbSAnQHBsYXl3cmlnaHQvdGVzdCc7CgpkZWNsYXJlIGdsb2JhbCB7CiAgaW50ZXJmYWNlIFdpbmRvdyB7CiAgICBfX0xBQl9HQU1FX18/OiBpbXBvcnQoJ3BoYXNlcicpLkdhbWU7CiAgfQp9Cgp0ZXN0LnVzZSh7CiAgdmlld3BvcnQ6IHsgd2lkdGg6IDg0NCwgaGVpZ2h0OiAzOTAgfSwKICBoYXNUb3VjaDogdHJ1ZSwKICBpc01vYmlsZTogdHJ1ZSwKfSk7Cgp0ZXN0KCfnp7vliqjnq68gSDXvvJrpmLLnvKnmlL7op4blj6PkuI7nq5blsY/mqKrlsY/mj5DnpLonLCBhc3luYyAoeyBwYWdlIH0pID0+IHsKICBhd2FpdCBwYWdlLmdvdG8oJy8/c2VlZD00MicpOwogIGF3YWl0IGV4cGVjdChwYWdlLmxvY2F0b3IoJ21ldGFbbmFtZT0idmlld3BvcnQiXScpKS50b0hhdmVBdHRyaWJ1dGUoCiAgICAnY29udGVudCcsIC92aWV3cG9ydC1maXQ9Y292ZXIuKnVzZXItc2NhbGFibGU9bm98dXNlci1zY2FsYWJsZT1uby4qdmlld3BvcnQtZml0PWNvdmVyLywKICApOwogIGF3YWl0IGV4cGVjdChwYWdlLmxvY2F0b3IoJyNyb3RhdGUtdGlwJykpLnRvQmVIaWRkZW4oKTsKICBhd2FpdCBwYWdlLnNldFZpZXdwb3J0U2l6ZSh7IHdpZHRoOiAzOTAsIGhlaWdodDogODQ0IH0pOwogIGF3YWl0IGV4cGVjdChwYWdlLmxvY2F0b3IoJyNyb3RhdGUtdGlwJykpLnRvQmVWaXNpYmxlKCk7Cn0pOwoKdGVzdCgn56e75Yqo56uvIEg177ya6Kem5bGP5ouW5Yqo6Jma5ouf5pGH5p2G6amx5Yqo56e75YqoJywgYXN5bmMgKHsgcGFnZSB9KSA9PiB7CiAgY29uc3QgZXJyb3JzOiBzdHJpbmdbXSA9IFtdOwogIHBhZ2Uub24oJ3BhZ2VlcnJvcicsIChlKSA9PiBlcnJvcnMucHVzaChlLm1lc3NhZ2UpKTsKCiAgYXdhaXQgcGFnZS5nb3RvKCcvP3NlZWQ9NDInKTsKICBhd2FpdCBleHBlY3QucG9sbCgoKSA9PiBwYWdlLmV2YWx1YXRlKCgpID0+IHdpbmRvdy5fX0xBQl9HQU1FX18/LnNjZW5lLmdldFNjZW5lcyh0cnVlKVswXT8uc2NlbmUua2V5KSkKICAgIC50b0JlKCdNZW51Jyk7CiAgYXdhaXQgcGFnZS5rZXlib2FyZC5wcmVzcygnRW50ZXInKTsKICBhd2FpdCBleHBlY3QucG9sbCgoKSA9PiBwYWdlLmV2YWx1YXRlKCgpID0+IHdpbmRvdy5fX0xBQl9HQU1FX18/LnNjZW5lLmdldFNjZW5lcyh0cnVlKVswXT8uc2NlbmUua2V5KSkKICAgIC50b0JlKCdQbGF5Jyk7CiAgYXdhaXQgcGFnZS53YWl0Rm9yVGltZW91dCg3MDApOwoKICBjb25zdCByZWFkWCA9ICgpID0+IHBhZ2UuZXZhbHVhdGUoKCkgPT4gewogICAgY29uc3QgcyA9IHdpbmRvdy5fX0xBQl9HQU1FX18/LnNjZW5lLmdldFNjZW5lKCdQbGF5JykgYXMgdW5rbm93biBhcyB7CiAgICAgIGRlYnVnU3RhdGU6IHsgcGxheWVyOiB7IHg6IG51bWJlciB9IH07CiAgICB9OwogICAgcmV0dXJuIHMuZGVidWdTdGF0ZS5wbGF5ZXIueDsKICB9KTsKCiAgY29uc3QgYmVmb3JlID0gYXdhaXQgcmVhZFgoKTsKICBjb25zdCBjZHAgPSBhd2FpdCBwYWdlLmNvbnRleHQoKS5uZXdDRFBTZXNzaW9uKHBhZ2UpOwogIGF3YWl0IGNkcC5zZW5kKCdJbnB1dC5kaXNwYXRjaFRvdWNoRXZlbnQnLCB7CiAgICB0eXBlOiAndG91Y2hTdGFydCcsIHRvdWNoUG9pbnRzOiBbeyB4OiAzMDAsIHk6IDIzMCwgaWQ6IDEgfV0sCiAgfSk7CiAgZm9yIChsZXQgaSA9IDE7IGkgPD0gNjsgaSsrKSB7CiAgICBhd2FpdCBjZHAuc2VuZCgnSW5wdXQuZGlzcGF0Y2hUb3VjaEV2ZW50JywgewogICAgICB0eXBlOiAndG91Y2hNb3ZlJywgdG91Y2hQb2ludHM6IFt7IHg6IDMwMCArIGkgKiAxNSwgeTogMjMwLCBpZDogMSB9XSwKICAgIH0pOwogICAgYXdhaXQgcGFnZS53YWl0Rm9yVGltZW91dCg4MCk7CiAgfQogIGF3YWl0IHBhZ2Uud2FpdEZvclRpbWVvdXQoNTAwKTsKICBjb25zdCBhZnRlciA9IGF3YWl0IHJlYWRYKCk7CiAgYXdhaXQgY2RwLnNlbmQoJ0lucHV0LmRpc3BhdGNoVG91Y2hFdmVudCcsIHsgdHlwZTogJ3RvdWNoRW5kJywgdG91Y2hQb2ludHM6IFtdIH0pOwoKICBleHBlY3QoYWZ0ZXIpLnRvQmVHcmVhdGVyVGhhbihiZWZvcmUgKyAzMCk7CiAgZXhwZWN0KGVycm9ycykudG9FcXVhbChbXSk7Cn0pOwoKdGVzdCgn56e75Yqo56uvIEg177ya5YWo5bGP5qiq5bGP5oyJ6ZKu5Y+v55So77yM5pGH5p2G5oyJ5bGP5bmV54mp55CG5YOP57Sg5Zu65a6a5aSn5bCPJywgYXN5bmMgKHsgcGFnZSB9KSA9PiB7CiAgY29uc3QgZXJyb3JzOiBzdHJpbmdbXSA9IFtdOwogIHBhZ2Uub24oJ3BhZ2VlcnJvcicsIChlKSA9PiBlcnJvcnMucHVzaChlLm1lc3NhZ2UpKTsKICBhd2FpdCBwYWdlLmdvdG8oJy8/c2VlZD00MicpOwogIGF3YWl0IGV4cGVjdChwYWdlLmxvY2F0b3IoJyNmcy1idG4nKSkudG9CZVZpc2libGUoKTsKICBhd2FpdCBwYWdlLmtleWJvYXJkLnByZXNzKCdFbnRlcicpOwogIGF3YWl0IGV4cGVjdC5wb2xsKCgpID0+IHBhZ2UuZXZhbHVhdGUoKCkgPT4gd2luZG93Ll9fTEFCX0dBTUVfXz8uc2NlbmUuZ2V0U2NlbmVzKHRydWUpWzBdPy5zY2VuZS5rZXkpKQogICAgLnRvQmUoJ1BsYXknKTsKCiAgY29uc3Qgam95ID0gYXdhaXQgcGFnZS5ldmFsdWF0ZSgoKSA9PiB7CiAgICBjb25zdCBnYW1lID0gd2luZG93Ll9fTEFCX0dBTUVfXzsKICAgIGNvbnN0IHMgPSBnYW1lPy5zY2VuZS5nZXRTY2VuZSgnUGxheScpIGFzIHVua25vd24gYXMgewogICAgICBqb3lzdGlja01ldHJpY3MoKTogeyByYWRpdXM6IG51bWJlcjsgdHJhdmVsOiBudW1iZXI7IGtub2I6IG51bWJlcjsgZGVhZDogbnVtYmVyIH07CiAgICB9OwogICAgY29uc3QgZmFjdG9yID0gcy5qb3lzdGlja1NjYWxlKCk7CiAgICBjb25zdCBtID0gcy5qb3lzdGlja01ldHJpY3MoKTsKICAgIHJldHVybiB7CiAgICAgIGZhY3RvciwKICAgICAgY3NzUmFkaXVzOiBtLnJhZGl1cyAvIGZhY3RvciwKICAgICAgY3NzVHJhdmVsOiBtLnRyYXZlbCAvIGZhY3RvciwKICAgICAgY3NzS25vYjogbS5rbm9iIC8gZmFjdG9yLAogICAgfTsKICB9KTsKICAvLyA4NDR4MzkwIOaoquWxj++8muaRh+adhuW6leebmOaMieefrei+ueiHqumAguW6lO+8jOWNiuW+hCA4OH4xMjggQ1NTIHB477yI5pen54mI5Zu65a6aIDY4cHjvvIkKICBleHBlY3Qoam95LmNzc1JhZGl1cykudG9CZUdyZWF0ZXJUaGFuT3JFcXVhbCg4OCk7CiAgZXhwZWN0KGpveS5jc3NSYWRpdXMpLnRvQmVMZXNzVGhhbk9yRXF1YWwoMTI4KTsKICBleHBlY3Qoam95LmNzc1RyYXZlbCkudG9CZUdyZWF0ZXJUaGFuKDU1KTsKICBleHBlY3Qoam95LmNzc0tub2IpLnRvQmVHcmVhdGVyVGhhbigzMCk7CgogIGF3YWl0IHBhZ2UubG9jYXRvcignI2ZzLWJ0bicpLmNsaWNrKCk7CiAgZXhwZWN0KGVycm9ycykudG9FcXVhbChbXSk7Cn0pOwo=
+import { expect, test } from '@playwright/test';
+
+declare global {
+  interface Window {
+    __LAB_GAME__?: import('phaser').Game;
+  }
+}
+
+test.use({
+  viewport: { width: 844, height: 390 },
+  hasTouch: true,
+  isMobile: true,
+});
+
+test('移动端 H5：防缩放视口与竖屏横屏提示', async ({ page }) => {
+  await page.goto('/?seed=42');
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content', /viewport-fit=cover.*user-scalable=no|user-scalable=no.*viewport-fit=cover/,
+  );
+  await expect(page.locator('#rotate-tip')).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('#rotate-tip')).toBeVisible();
+});
+
+test('移动端 H5：触屏拖动虚拟摇杆驱动移动', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  await page.goto('/?seed=42');
+  await expect.poll(() => page.evaluate(() => window.__LAB_GAME__?.scene.getScenes(true)[0]?.scene.key))
+    .toBe('Menu');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.__LAB_GAME__?.scene.getScenes(true)[0]?.scene.key))
+    .toBe('Play');
+  await page.waitForTimeout(700);
+
+  const readX = () => page.evaluate(() => {
+    const s = window.__LAB_GAME__?.scene.getScene('Play') as unknown as {
+      debugState: { player: { x: number } };
+    };
+    return s.debugState.player.x;
+  });
+
+  const before = await readX();
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart', touchPoints: [{ x: 300, y: 230, id: 1 }],
+  });
+  for (let i = 1; i <= 6; i++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove', touchPoints: [{ x: 300 + i * 15, y: 230, id: 1 }],
+    });
+    await page.waitForTimeout(80);
+  }
+  await page.waitForTimeout(500);
+  const after = await readX();
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+  expect(after).toBeGreaterThan(before + 30);
+  expect(errors).toEqual([]);
+});
+
+test('移动端 H5：全屏横屏按钮可用，摇杆按屏幕物理像素固定大小', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/?seed=42');
+  await expect(page.locator('#fs-btn')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.__LAB_GAME__?.scene.getScenes(true)[0]?.scene.key))
+    .toBe('Play');
+
+  const joy = await page.evaluate(() => {
+    const game = window.__LAB_GAME__;
+    const s = game?.scene.getScene('Play') as unknown as {
+      joystickMetrics(): { radius: number; travel: number; knob: number; dead: number };
+    };
+    const factor = s.joystickScale();
+    const m = s.joystickMetrics();
+    return {
+      factor,
+      cssRadius: m.radius / factor,
+      cssTravel: m.travel / factor,
+      cssKnob: m.knob / factor,
+    };
+  });
+  // 844x390 横屏：摇杆底盘按短边自适应，半径 88~128 CSS px（旧版固定 68px）
+  expect(joy.cssRadius).toBeGreaterThanOrEqual(88);
+  expect(joy.cssRadius).toBeLessThanOrEqual(128);
+  expect(joy.cssTravel).toBeGreaterThan(55);
+  expect(joy.cssKnob).toBeGreaterThan(30);
+
+  await page.locator('#fs-btn').click();
+  expect(errors).toEqual([]);
+});

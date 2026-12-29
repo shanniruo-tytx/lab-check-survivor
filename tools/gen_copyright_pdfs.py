@@ -1,1 +1,196 @@
-IiIi55Sf5oiQ6L2v5Lu26JGX5L2c5p2D55Sz5oql55SoIFBERu+8mua6kOeoi+W6j++8iOWJjTMwK+WQjjMw6aG177yM5q+P6aG1NTDooYzvvInkuI7lm77mlofmk43kvZzor7TmmI7kuabjgIIiIiIKaW1wb3J0IHJlCmltcG9ydCBweW11cGRmIGFzIGZpdHoKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpST09UID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudC5wYXJlbnQKT1VUID0gUk9PVCAvICdkb3V5aW4nIC8gJ3N1Ym1pdCcKQ0pLID0gJ0M6L1dpbmRvd3MvRm9udHMvbXN5aC50dGMnCk1PTk8gPSAnQzovV2luZG93cy9Gb250cy9jb25zb2xhLnR0ZicKRk9OVF9DSksgPSAnY2prJwpGT05UX01PTk8gPSAnbW9ubycKQTRfVywgQTRfSCA9IGZpdHoucGFwZXJfc2l6ZSgnYTQnKQoKU09VUkNFUyA9IFsKICAgICpzb3J0ZWQocCBmb3IgcCBpbiAoUk9PVCAvICdzcmMnKS5yZ2xvYignKi50cycpKSwKICAgIFJPT1QgLyAndG9vbHMvbXAtZW50cnkudHMnLAogICAgUk9PVCAvICdtaW5pcHJvZ3JhbS9nYW1lL3JlbmRlcmVyLmpzJywKICAgIFJPT1QgLyAnZG91eWluL2dhbWUuanMnLAogICAgKltST09UIC8gZidkb3V5aW4vZ2FtZS97bn0uanMnIGZvciBuIGluCiAgICAgIFsnYWRhcHRlcicsICdhZHMnLCAnYXVkaW8nLCAnY29tcGxpYW5jZScsICdsZWFkZXJib2FyZCcsICdzdG9yYWdlJ11dLApdCgpkZWYgaGVhZGVyX2Zvb3RlcihwYWdlLCB0aXRsZSwgcGFnZV9ubywgdG90YWwpOgogICAgcGFnZS5pbnNlcnRfZm9udChmb250bmFtZT1GT05UX0NKSywgZm9udGZpbGU9Q0pLKQogICAgcGFnZS5pbnNlcnRfdGV4dCgoNDIsIDI2KSwgdGl0bGUsIGZvbnRuYW1lPUZPTlRfQ0pLLCBmb250c2l6ZT05LCBjb2xvcj0oMC4xNSwgMC4yLCAwLjI1KSkKICAgIHRhZyA9IGYn56ysIHtwYWdlX25vfSDpobUgLyDlhbEge3RvdGFsfSDpobUnCiAgICB3ID0gZml0ei5nZXRfdGV4dF9sZW5ndGgodGFnLCBmb250bmFtZT0nY2hpbmEtcycsIGZvbnRzaXplPTgpCiAgICBwYWdlLmluc2VydF90ZXh0KChBNF9XIC0gNDIgLSB3LCAyNiksIHRhZywgZm9udG5hbWU9Rk9OVF9DSkssIGZvbnRzaXplPTgsIGNvbG9yPSgwLjMsIDAuMywgMC4zKSkKICAgIHBhZ2UuZHJhd19saW5lKCg0MCwgMzIpLCAoQTRfVyAtIDQwLCAzMiksIGNvbG9yPSgwLjcsIDAuNywgMC43KSwgd2lkdGg9MC42KQogICAgZm9vdCA9ICfokZfkvZzmnYPkurrvvJrlvKDmgZLmupAnCiAgICBmdyA9IGZpdHouZ2V0X3RleHRfbGVuZ3RoKGZvb3QsIGZvbnRuYW1lPSdjaGluYS1zJywgZm9udHNpemU9OCkKICAgIHBhZ2UuaW5zZXJ0X3RleHQoKChBNF9XIC0gZncpIC8gMiwgQTRfSCAtIDIwKSwgZm9vdCwKICAgICAgICAgICAgICAgICAgICAgZm9udG5hbWU9Rk9OVF9DSkssIGZvbnRzaXplPTgsIGNvbG9yPSgwLjMsIDAuMywgMC4zKSkKCmRlZiBidWlsZF9zb3VyY2VfcGRmKCk6CiAgICBkZWYgd3JhcF9jb2RlKGxpbmUsIG1heF91bml0cyk6CiAgICAgICAgIiIi5oyJ5pi+56S65a695bqm5oqY6KGM77yaQVNDSUkg6K6wIDEg5Y2V5L2N77yM5Lit5paH6K6wIDIg5Y2V5L2N77yM5L+d6K+B5rqQ56CB5LiN5oiq5pat44CCIiIiCiAgICAgICAgb3V0LCBjdXIsIHVuaXRzID0gW10sICcnLCAwCiAgICAgICAgZm9yIGNoIGluIGxpbmU6CiAgICAgICAgICAgIHUgPSAxIGlmIG9yZChjaCkgPCAxMjggZWxzZSAyCiAgICAgICAgICAgIGlmIHVuaXRzICsgdSA+IG1heF91bml0cyBhbmQgY3VyOgogICAgICAgICAgICAgICAgb3V0LmFwcGVuZChjdXIpCiAgICAgICAgICAgICAgICBjdXIsIHVuaXRzID0gJycsIDAKICAgICAgICAgICAgY3VyICs9IGNoCiAgICAgICAgICAgIHVuaXRzICs9IHUKICAgICAgICBpZiBjdXI6CiAgICAgICAgICAgIG91dC5hcHBlbmQoY3VyKQogICAgICAgIHJldHVybiBvdXQgb3IgWycnXQoKICAgIGRlZiBsYXlvdXQobWF4X3VuaXRzKToKICAgICAgICBvdXQgPSBbXQogICAgICAgIGZvciBzcmMgaW4gU09VUkNFUzoKICAgICAgICAgICAgcmVsID0gc3JjLnJlbGF0aXZlX3RvKFJPT1QpLmFzX3Bvc2l4KCkKICAgICAgICAgICAgb3V0LmFwcGVuZChmJy8vID09PT09IOa6kOaWh+S7tu+8mntyZWx9ID09PT09JykKICAgICAgICAgICAgZm9yIHJhdyBpbiBzcmMucmVhZF90ZXh0KGVuY29kaW5nPSd1dGYtOCcpLnNwbGl0bGluZXMoKToKICAgICAgICAgICAgICAgIG91dC5leHRlbmQod3JhcF9jb2RlKHJhdy5yZXBsYWNlKCdcdCcsICcgICcpLCBtYXhfdW5pdHMpKQogICAgICAgIHJldHVybiBvdXQKCiAgICBsaW5lcyA9IGxheW91dCg3NikKICAgIHBlcl9wYWdlID0gNTAKICAgIHRvdGFsX3BhZ2VzID0gKGxlbihsaW5lcykgKyBwZXJfcGFnZSAtIDEpIC8vIHBlcl9wYWdlCiAgICBpZiB0b3RhbF9wYWdlcyA8PSA2MDoKICAgICAgICBpbmRpY2VzID0gbGlzdChyYW5nZSh0b3RhbF9wYWdlcykpCiAgICBlbHNlOgogICAgICAgIGluZGljZXMgPSBsaXN0KHJhbmdlKDMwKSkgKyBsaXN0KHJhbmdlKHRvdGFsX3BhZ2VzIC0gMzAsIHRvdGFsX3BhZ2VzKSkKCiAgICBkb2MgPSBmaXR6Lm9wZW4oKQogICAgZm9yIG4sIHAgaW4gZW51bWVyYXRlKGluZGljZXMsIDEpOgogICAgICAgIHBhZ2UgPSBkb2MubmV3X3BhZ2Uod2lkdGg9QTRfVywgaGVpZ2h0PUE0X0gpCiAgICAgICAgcGFnZS5pbnNlcnRfZm9udChmb250bmFtZT1GT05UX0NKSywgZm9udGZpbGU9Q0pLKQogICAgICAgIHBhZ2UuaW5zZXJ0X2ZvbnQoZm9udG5hbWU9Rk9OVF9NT05PLCBmb250ZmlsZT1NT05PKQogICAgICAgIGhlYWRlcl9mb290ZXIocGFnZSwgJ+afpeWyl+W5uOWtmOiAhSBWMS4wIOKAlCDmupDnqIvluo8nLCBuLCBsZW4oaW5kaWNlcykpCiAgICAgICAgeSA9IDQ0LjAKICAgICAgICBzdGVwID0gMTUuMzUKICAgICAgICBmb3IgbGluZSBpbiBsaW5lc1twICogcGVyX3BhZ2U6KHAgKyAxKSAqIHBlcl9wYWdlXToKICAgICAgICAgICAgaWYgbGluZS5pc2FzY2lpKCk6CiAgICAgICAgICAgICAgICBpZiBsaW5lLnN0cmlwKCk6CiAgICAgICAgICAgICAgICAgICAgcGFnZS5pbnNlcnRfdGV4dCgoNDIsIHkpLCBsaW5lLCBmb250bmFtZT1GT05UX01PTk8sIGZvbnRzaXplPTcuOCwgY29sb3I9KDAuMDUsIDAuMDUsIDAuMDUpKQogICAgICAgICAgICBlbGlmIGxpbmUuc3RyaXAoKToKICAgICAgICAgICAgICAgIHBhZ2UuaW5zZXJ0X3RleHQoKDQyLCB5KSwgbGluZSwgZm9udG5hbWU9Rk9OVF9DSkssIGZvbnRzaXplPTcuMywgY29sb3I9KDAuMDUsIDAuMDUsIDAuMDUpKQogICAgICAgICAgICB5ICs9IHN0ZXAKICAgIG91dCA9IE9VVCAvICfova/okZdf5rqQ56iL5bqPLnBkZicKICAgIGRvYy5zdWJzZXRfZm9udHMoKQogICAgZG9jLnNhdmUob3V0LCBnYXJiYWdlPTQsIGRlZmxhdGU9VHJ1ZSkKICAgIGRvYy5jbG9zZSgpCiAgICBwcmludChmJ3NvdXJjZSBQREY6IHtsZW4oU09VUkNFUyl9IGZpbGVzLCB7bGVuKGxpbmVzKX0gbGluZXMsIHt0b3RhbF9wYWdlc30gdG90YWwgcGFnZXMgLT4ge291dC5uYW1lfSAoe2xlbihpbmRpY2VzKX0gcGFnZXMpJykKCmRlZiB0ZXh0X3dpZHRoKHMsIHNpemUsIGZvbnQ9Rk9OVF9DSkspOgogICAgcmV0dXJuIHN1bShzaXplICogKDAuNTYgaWYgb3JkKGNoKSA8IDEyOCBlbHNlIDEuMCkgZm9yIGNoIGluIHMpCgpkZWYgd3JhcCh0ZXh0LCBzaXplLCBtYXhfdyk6CiAgICBvdXQsIGN1ciA9IFtdLCAnJwogICAgZm9yIGNoIGluIHRleHQ6CiAgICAgICAgaWYgdGV4dF93aWR0aChjdXIgKyBjaCwgc2l6ZSkgPiBtYXhfdyBhbmQgY3VyOgogICAgICAgICAgICBvdXQuYXBwZW5kKGN1cikKICAgICAgICAgICAgY3VyID0gY2gKICAgICAgICBlbHNlOgogICAgICAgICAgICBjdXIgKz0gY2gKICAgIGlmIGN1cjoKICAgICAgICBvdXQuYXBwZW5kKGN1cikKICAgIHJldHVybiBvdXQgb3IgWycnXQoKZGVmIGJ1aWxkX21hbnVhbF9wZGYoKToKICAgIG1kID0gKE9VVCAvICfova/okZdf5pON5L2c6K+05piO5LmmLm1kJykucmVhZF90ZXh0KGVuY29kaW5nPSd1dGYtOCcpLnNwbGl0bGluZXMoKQogICAgIyDnrKzlhavoioLkuLrnlLPor7fooajloavooajlj4LogIPmlofmnKzvvIzkuI3nurPlhaXmj5DkuqTnu5nniYjmnYPkuK3lv4PnmoTor7TmmI7kuaYKICAgIGJsb2NrcyA9IFtdCiAgICBza2lwID0gRmFsc2UKICAgIGZvciByYXcgaW4gbWQ6CiAgICAgICAgbGluZSA9IHJhdy5zdHJpcCgpCiAgICAgICAgaWYgbGluZS5zdGFydHN3aXRoKCcjIyDlhavjgIEnKToKICAgICAgICAgICAgc2tpcCA9IFRydWUKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiBsaW5lLnN0YXJ0c3dpdGgoJyMjIOS5neOAgScpOgogICAgICAgICAgICBza2lwID0gRmFsc2UKICAgICAgICBpZiBza2lwOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlmIG5vdCBsaW5lIG9yIGxpbmUuc3RhcnRzd2l0aCgnPCEtLScpOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGxpbmUgPSBsaW5lLnJlcGxhY2UoJyoqJywgJycpCiAgICAgICAgbSA9IHJlLm1hdGNoKHInXlxb5oiq5Zu+OiguKylcXSQnLCBsaW5lKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIGJsb2Nrcy5hcHBlbmQoKCdpbWFnZScsIG0uZ3JvdXAoMSkpKQogICAgICAgIGVsaWYgbGluZS5zdGFydHN3aXRoKCcjIyMgJyk6CiAgICAgICAgICAgIGJsb2Nrcy5hcHBlbmQoKCdoMycsIGxpbmVbNDpdKSkKICAgICAgICBlbGlmIGxpbmUuc3RhcnRzd2l0aCgnIyMgJyk6CiAgICAgICAgICAgIGJsb2Nrcy5hcHBlbmQoKCdoMicsIGxpbmVbMzpdKSkKICAgICAgICBlbGlmIGxpbmUuc3RhcnRzd2l0aCgnIyAnKToKICAgICAgICAgICAgYmxvY2tzLmFwcGVuZCgoJ2gxJywgbGluZVsyOl0pKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIGJsb2Nrcy5hcHBlbmQoKCdwJywgbGluZSkpCgogICAgZG9jID0gZml0ei5vcGVuKCkKICAgIHBhZ2UgPSBkb2MubmV3X3BhZ2Uod2lkdGg9QTRfVywgaGVpZ2h0PUE0X0gpCiAgICBwYWdlLmluc2VydF9mb250KGZvbnRuYW1lPUZPTlRfQ0pLLCBmb250ZmlsZT1DSkspCiAgICB5ID0gNDQuMAogICAgbGVmdCwgbWF4X3cgPSA0Mi4wLCBBNF9XIC0gODQKICAgIGJvdHRvbSA9IEE0X0ggLSAzOAoKICAgIGRlZiBuZXdfcGFnZSgpOgogICAgICAgIG5vbmxvY2FsIHBhZ2UsIHkKICAgICAgICBwYWdlID0gZG9jLm5ld19wYWdlKHdpZHRoPUE0X1csIGhlaWdodD1BNF9IKQogICAgICAgIHBhZ2UuaW5zZXJ0X2ZvbnQoZm9udG5hbWU9Rk9OVF9DSkssIGZvbnRmaWxlPUNKSykKICAgICAgICB5ID0gNDQuMAoKICAgIGRlZiBwdXQodGV4dCwgc2l6ZSwgYm9sZD1GYWxzZSwgaW5kZW50PTApOgogICAgICAgIG5vbmxvY2FsIHkKICAgICAgICBzdGVwID0gc2l6ZSAqIDEuMzIKICAgICAgICBmb3IgbG4gaW4gd3JhcCh0ZXh0LCBzaXplLCBtYXhfdyAtIGluZGVudCk6CiAgICAgICAgICAgIGlmIHkgKyBzdGVwID4gYm90dG9tOgogICAgICAgICAgICAgICAgbmV3X3BhZ2UoKQogICAgICAgICAgICBjb2xvciA9ICgwLjA4LCAwLjE0LCAwLjIyKSBpZiBib2xkIGVsc2UgKDAuMTIsIDAuMTIsIDAuMTIpCiAgICAgICAgICAgIHBhZ2UuaW5zZXJ0X3RleHQoKGxlZnQgKyBpbmRlbnQsIHkpLCBsbiwgZm9udG5hbWU9Rk9OVF9DSkssIGZvbnRzaXplPXNpemUsIGNvbG9yPWNvbG9yKQogICAgICAgICAgICB5ICs9IHN0ZXAKCiAgICBmb3Iga2luZCwgdmFsIGluIGJsb2NrczoKICAgICAgICBpZiBraW5kID09ICdoMSc6CiAgICAgICAgICAgIHB1dCh2YWwsIDE2LCBUcnVlKQogICAgICAgICAgICB5ICs9IDgKICAgICAgICBlbGlmIGtpbmQgPT0gJ2gyJzoKICAgICAgICAgICAgcHV0KHZhbCwgMTIuNSwgVHJ1ZSkKICAgICAgICAgICAgeSArPSA2CiAgICAgICAgZWxpZiBraW5kID09ICdoMyc6CiAgICAgICAgICAgIHB1dCh2YWwsIDEwLjgsIFRydWUpCiAgICAgICAgICAgIHkgKz0gNAogICAgICAgIGVsaWYga2luZCA9PSAnaW1hZ2UnOgogICAgICAgICAgICBpbWcgPSBST09UIC8gdmFsCiAgICAgICAgICAgIGlmIG5vdCBpbWcuZXhpc3RzKCk6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBpdywgaWggPSBmaXR6LlBpeG1hcChzdHIoaW1nKSkud2lkdGgsIGZpdHouUGl4bWFwKHN0cihpbWcpKS5oZWlnaHQKICAgICAgICAgICAgdyA9IG1pbihtYXhfdyAtIDIwLCA0MjApCiAgICAgICAgICAgIGggPSB3ICogaWggLyBpdwogICAgICAgICAgICBoID0gbWluKGgsIDE0NSkKICAgICAgICAgICAgdyA9IGggKiBpdyAvIGloCiAgICAgICAgICAgIGlmIHkgKyBoICsgMTAgPiBib3R0b206CiAgICAgICAgICAgICAgICBuZXdfcGFnZSgpCiAgICAgICAgICAgIHJlY3QgPSBmaXR6LlJlY3QoKEE0X1cgLSB3KSAvIDIsIHkgKyA0LCAoQTRfVyArIHcpIC8gMiwgeSArIDQgKyBoKQogICAgICAgICAgICBwYWdlLmluc2VydF9pbWFnZShyZWN0LCBmaWxlbmFtZT1zdHIoaW1nKSkKICAgICAgICAgICAgeSArPSBoICsgMTAKICAgICAgICBlbHNlOgogICAgICAgICAgICBpbmRlbnQgPSAxMCBpZiB2YWwuc3RhcnRzd2l0aCgnLSAnKSBvciByZS5tYXRjaChyJ15cZCtcLiAnLCB2YWwpIGVsc2UgMAogICAgICAgICAgICBwdXQodmFsLCA4LjIsIEZhbHNlLCBpbmRlbnQpCiAgICAgICAgICAgIHkgKz0gMgoKICAgIHRvdGFsID0gbGVuKGRvYykKICAgIGZvciBpLCBwZyBpbiBlbnVtZXJhdGUoZG9jLCAxKToKICAgICAgICBoZWFkZXJfZm9vdGVyKHBnLCAn5p+l5bKX5bm45a2Y6ICFIFYxLjAg4oCUIOaTjeS9nOivtOaYjuS5picsIGksIHRvdGFsKQogICAgb3V0ID0gT1VUIC8gJ+i9r+iRl1/mk43kvZzor7TmmI7kuaYucGRmJwogICAgZG9jLnN1YnNldF9mb250cygpCiAgICBkb2Muc2F2ZShvdXQsIGdhcmJhZ2U9NCwgZGVmbGF0ZT1UcnVlKQogICAgZG9jLmNsb3NlKCkKICAgIHByaW50KGYnbWFudWFsIFBERjoge3RvdGFsfSBwYWdlcywge3N1bSgxIGZvciBrLCBfIGluIGJsb2NrcyBpZiBrID09ICJpbWFnZSIpfSBzY3JlZW5zaG90cyAtPiB7b3V0Lm5hbWV9JykKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICBPVVQubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgYnVpbGRfc291cmNlX3BkZigpCiAgICBidWlsZF9tYW51YWxfcGRmKCkK
+"""生成软件著作权申报用 PDF：源程序（前30+后30页，每页50行）与图文操作说明书。"""
+import re
+import pymupdf as fitz
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'douyin' / 'submit'
+CJK = 'C:/Windows/Fonts/msyh.ttc'
+MONO = 'C:/Windows/Fonts/consola.ttf'
+FONT_CJK = 'cjk'
+FONT_MONO = 'mono'
+A4_W, A4_H = fitz.paper_size('a4')
+
+SOURCES = [
+    *sorted(p for p in (ROOT / 'src').rglob('*.ts')),
+    ROOT / 'tools/mp-entry.ts',
+    ROOT / 'miniprogram/game/renderer.js',
+    ROOT / 'douyin/game.js',
+    *[ROOT / f'douyin/game/{n}.js' for n in
+      ['adapter', 'ads', 'audio', 'compliance', 'leaderboard', 'storage']],
+]
+
+def header_footer(page, title, page_no, total):
+    page.insert_font(fontname=FONT_CJK, fontfile=CJK)
+    page.insert_text((42, 26), title, fontname=FONT_CJK, fontsize=9, color=(0.15, 0.2, 0.25))
+    tag = f'第 {page_no} 页 / 共 {total} 页'
+    w = fitz.get_text_length(tag, fontname='china-s', fontsize=8)
+    page.insert_text((A4_W - 42 - w, 26), tag, fontname=FONT_CJK, fontsize=8, color=(0.3, 0.3, 0.3))
+    page.draw_line((40, 32), (A4_W - 40, 32), color=(0.7, 0.7, 0.7), width=0.6)
+    foot = '著作权人：张恒源'
+    fw = fitz.get_text_length(foot, fontname='china-s', fontsize=8)
+    page.insert_text(((A4_W - fw) / 2, A4_H - 20), foot,
+                     fontname=FONT_CJK, fontsize=8, color=(0.3, 0.3, 0.3))
+
+def build_source_pdf():
+    def wrap_code(line, max_units):
+        """按显示宽度折行：ASCII 记 1 单位，中文记 2 单位，保证源码不截断。"""
+        out, cur, units = [], '', 0
+        for ch in line:
+            u = 1 if ord(ch) < 128 else 2
+            if units + u > max_units and cur:
+                out.append(cur)
+                cur, units = '', 0
+            cur += ch
+            units += u
+        if cur:
+            out.append(cur)
+        return out or ['']
+
+    def layout(max_units):
+        out = []
+        for src in SOURCES:
+            rel = src.relative_to(ROOT).as_posix()
+            out.append(f'// ===== 源文件：{rel} =====')
+            for raw in src.read_text(encoding='utf-8').splitlines():
+                out.extend(wrap_code(raw.replace('\t', '  '), max_units))
+        return out
+
+    lines = layout(76)
+    per_page = 50
+    total_pages = (len(lines) + per_page - 1) // per_page
+    if total_pages <= 60:
+        indices = list(range(total_pages))
+    else:
+        indices = list(range(30)) + list(range(total_pages - 30, total_pages))
+
+    doc = fitz.open()
+    for n, p in enumerate(indices, 1):
+        page = doc.new_page(width=A4_W, height=A4_H)
+        page.insert_font(fontname=FONT_CJK, fontfile=CJK)
+        page.insert_font(fontname=FONT_MONO, fontfile=MONO)
+        header_footer(page, '查岗幸存者 V1.0 — 源程序', n, len(indices))
+        y = 44.0
+        step = 15.35
+        for line in lines[p * per_page:(p + 1) * per_page]:
+            if line.isascii():
+                if line.strip():
+                    page.insert_text((42, y), line, fontname=FONT_MONO, fontsize=7.8, color=(0.05, 0.05, 0.05))
+            elif line.strip():
+                page.insert_text((42, y), line, fontname=FONT_CJK, fontsize=7.3, color=(0.05, 0.05, 0.05))
+            y += step
+    out = OUT / '软著_源程序.pdf'
+    doc.subset_fonts()
+    doc.save(out, garbage=4, deflate=True)
+    doc.close()
+    print(f'source PDF: {len(SOURCES)} files, {len(lines)} lines, {total_pages} total pages -> {out.name} ({len(indices)} pages)')
+
+def text_width(s, size, font=FONT_CJK):
+    return sum(size * (0.56 if ord(ch) < 128 else 1.0) for ch in s)
+
+def wrap(text, size, max_w):
+    out, cur = [], ''
+    for ch in text:
+        if text_width(cur + ch, size) > max_w and cur:
+            out.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    if cur:
+        out.append(cur)
+    return out or ['']
+
+def build_manual_pdf():
+    md = (OUT / '软著_操作说明书.md').read_text(encoding='utf-8').splitlines()
+    # 第八节为申请表填表参考文本，不纳入提交给版权中心的说明书
+    blocks = []
+    skip = False
+    for raw in md:
+        line = raw.strip()
+        if line.startswith('## 八、'):
+            skip = True
+            continue
+        if line.startswith('## 九、'):
+            skip = False
+        if skip:
+            continue
+        if not line or line.startswith('<!--'):
+            continue
+        line = line.replace('**', '')
+        m = re.match(r'^\[截图:(.+)\]$', line)
+        if m:
+            blocks.append(('image', m.group(1)))
+        elif line.startswith('### '):
+            blocks.append(('h3', line[4:]))
+        elif line.startswith('## '):
+            blocks.append(('h2', line[3:]))
+        elif line.startswith('# '):
+            blocks.append(('h1', line[2:]))
+        else:
+            blocks.append(('p', line))
+
+    doc = fitz.open()
+    page = doc.new_page(width=A4_W, height=A4_H)
+    page.insert_font(fontname=FONT_CJK, fontfile=CJK)
+    y = 44.0
+    left, max_w = 42.0, A4_W - 84
+    bottom = A4_H - 38
+
+    def new_page():
+        nonlocal page, y
+        page = doc.new_page(width=A4_W, height=A4_H)
+        page.insert_font(fontname=FONT_CJK, fontfile=CJK)
+        y = 44.0
+
+    def put(text, size, bold=False, indent=0):
+        nonlocal y
+        step = size * 1.32
+        for ln in wrap(text, size, max_w - indent):
+            if y + step > bottom:
+                new_page()
+            color = (0.08, 0.14, 0.22) if bold else (0.12, 0.12, 0.12)
+            page.insert_text((left + indent, y), ln, fontname=FONT_CJK, fontsize=size, color=color)
+            y += step
+
+    for kind, val in blocks:
+        if kind == 'h1':
+            put(val, 16, True)
+            y += 8
+        elif kind == 'h2':
+            put(val, 12.5, True)
+            y += 6
+        elif kind == 'h3':
+            put(val, 10.8, True)
+            y += 4
+        elif kind == 'image':
+            img = ROOT / val
+            if not img.exists():
+                continue
+            iw, ih = fitz.Pixmap(str(img)).width, fitz.Pixmap(str(img)).height
+            w = min(max_w - 20, 420)
+            h = w * ih / iw
+            h = min(h, 145)
+            w = h * iw / ih
+            if y + h + 10 > bottom:
+                new_page()
+            rect = fitz.Rect((A4_W - w) / 2, y + 4, (A4_W + w) / 2, y + 4 + h)
+            page.insert_image(rect, filename=str(img))
+            y += h + 10
+        else:
+            indent = 10 if val.startswith('- ') or re.match(r'^\d+\. ', val) else 0
+            put(val, 8.2, False, indent)
+            y += 2
+
+    total = len(doc)
+    for i, pg in enumerate(doc, 1):
+        header_footer(pg, '查岗幸存者 V1.0 — 操作说明书', i, total)
+    out = OUT / '软著_操作说明书.pdf'
+    doc.subset_fonts()
+    doc.save(out, garbage=4, deflate=True)
+    doc.close()
+    print(f'manual PDF: {total} pages, {sum(1 for k, _ in blocks if k == "image")} screenshots -> {out.name}')
+
+if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    build_source_pdf()
+    build_manual_pdf()
