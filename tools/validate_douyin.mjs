@@ -130,8 +130,29 @@ for (let i = 0; i < 60; i++) {
 assert(game.sim.elapsed > 0, `主循环与固定步长模拟正常推进（elapsed=${game.sim.elapsed.toFixed(2)}s）`);
 assert(Math.abs(game.sim.player.x - x0) > 1, '摇杆输入驱动角色移动');
 const joyG = game.renderer.controlGeometry(game.renderState());
-assert(joyG.radiusCss >= 88 && joyG.travelCss > 55 && joyG.knobCss > 30, '大摇杆尺寸生效');
+assert(joyG.radiusCss >= 44 && joyG.radiusCss <= 68, `390px 手机中档摇杆半径合理自适应（实际 ${joyG.radiusCss.toFixed(1)}px）`);
+const smallG = game.renderer.controlGeometry(Object.assign({}, game.renderState(), { joystickSize: 'small' }));
+const largeG = game.renderer.controlGeometry(Object.assign({}, game.renderState(), { joystickSize: 'large' }));
+assert(smallG.radiusCss < joyG.radiusCss && joyG.radiusCss < largeG.radiusCss, '摇杆大小三档生效');
 const phoneG = game.renderer.controlGeometry({ stageScale: 390 / 648, shortSide: 390, controlMode: 'fixed' });
-assert(phoneG.radiusCss >= 88 && phoneG.fixed.r * (390 / 648) >= 88, '390px 高手机摇杆半径不小于 88 CSS px');
+assert(Math.abs(phoneG.fixed.r * (390 / 648) - phoneG.radiusCss) < 0.01, '固定摇杆逻辑坐标与 CSS 尺寸换算一致');
+// 暂停 → 设置 → 调大摇杆 → 继续
+const u = game.renderer.viewUI ? game.renderer.viewUI(game.viewW) : null;
+const pauseBox = u && u.pausePlay;
+if (pauseBox) {
+  game.onTouchStart({ changedTouches: [{ identifier: 9, clientX: pauseBox.x + 10, clientY: pauseBox.y + 10 }] });
+  assert(game.screen === 'pause', '战斗右上角暂停按钮生效');
+  game.onTouchStart({ changedTouches: [{ identifier: 10, clientX: u.pauseSettings.x + 10, clientY: u.pauseSettings.y + 10 }] });
+  assert(game.screen === 'settings', '暂停菜单可进入操作设置');
+  game.applySetting('size:large');
+  assert(game.joystickSize === 'large', '设置面板调整摇杆大小并持久化');
+  game.applySetting('size:medium');
+  game.onTouchStart({ changedTouches: [{ identifier: 11, clientX: u.setBack.x + 10, clientY: u.setBack.y + 10 }] });
+  assert(game.screen === 'pause', '设置返回暂停菜单');
+  game.onTouchStart({ changedTouches: [{ identifier: 12, clientX: u.pauseResume.x + 10, clientY: u.pauseResume.y + 10 }] });
+  assert(game.screen === 'play', '继续游戏恢复战斗');
+}
+game.onHide();
+assert(game.screen === 'pause' && game.autoPaused, '切后台自动暂停');
 game.stopLoop();
 console.log(`\n[douyin] PASS：${checks} 项检查全部通过`);

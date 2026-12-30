@@ -50,6 +50,7 @@ test('死亡弹出复活选项，免费体验复活后恢复精神与清弹且�
     };
     return (s.reviveOverlay?.list || []).some((o) => o.text === '免费体验复活' && o.input);
   })).toBe(true);
+  await page.waitForTimeout(150); // 等待输入插件完成一帧 hitTest 列表刷新
   await clickLogical(page, 436, 463);
   await expect.poll(async () => (await state()).reviveOffer).toBe(false);
   const revived = await state();

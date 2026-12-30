@@ -101,52 +101,57 @@ function button(ctx, b, text, color, enabled = true, size = 22) {
 /** UI 命中区域（与绘制严格共用；按实际逻辑视口宽度 viewW 对齐） */
 function viewUI(viewW) {
   const V = viewW || GAME.WIDTH;
+  const cx = V / 2;
   return {
-    start: { x: V / 2 - 180, y: 256, w: 360, h: 64 },
-    muteMenu: { x: V / 2 - 180, y: 328, w: 360, h: 42 },
-    controlMenu: { x: V / 2 - 180, y: 378, w: 360, h: 42 },
-    rankMenu: { x: V / 2 - 180, y: 428, w: 360, h: 42 },
-    mutePlay: { x: V - 84, y: 12, w: 72, h: 34 },
-    controlPlay: { x: V - 162, y: 12, w: 70, h: 34 },
-    refreshPlay: { x: V - 250, y: 12, w: 82, h: 34 },
-    reviveAd: { x: V / 2 - 264, y: 432, w: 248, h: 62 },
-    reviveGiveUp: { x: V / 2 + 16, y: 432, w: 248, h: 62 },
-    rankBack: { x: V / 2 - 120, y: 548, w: 240, h: 56 },
-    card: [0, 1, 2].map((i) => ({ x: V / 2 + (i - 1) * 300 - 132, y: 190, w: 264, h: 340 })),
-    retry: { x: V / 2 - 336, y: 520, w: 240, h: 62 },
-    backMenu: { x: V / 2 + 96, y: 520, w: 240, h: 62 },
+    start: { x: cx - 180, y: 240, w: 360, h: 60 },
+    muteMenu: { x: cx - 180, y: 308, w: 360, h: 40 },
+    controlMenu: { x: cx - 180, y: 356, w: 360, h: 40 },
+    rankMenu: { x: cx - 180, y: 404, w: 360, h: 40 },
+    pausePlay: { x: V - 76, y: 12, w: 66, h: 34 },
+    mutePlay: { x: V - 148, y: 12, w: 66, h: 34 },
+    controlPlay: { x: V - 220, y: 12, w: 66, h: 34 },
+    refreshPlay: { x: V - 310, y: 12, w: 84, h: 34 },
+    reviveAd: { x: cx - 264, y: 432, w: 248, h: 62 },
+    reviveGiveUp: { x: cx + 16, y: 432, w: 248, h: 62 },
+    rankBack: { x: cx - 120, y: 548, w: 240, h: 56 },
+    card: [0, 1, 2].map((i) => ({ x: cx + (i - 1) * 300 - 132, y: 190, w: 264, h: 340 })),
+    retry: { x: cx - 336, y: 520, w: 240, h: 62 },
+    backMenu: { x: cx + 96, y: 520, w: 240, h: 62 },
+    // 暂停菜单
+    pauseResume: { x: cx - 270, y: 236, w: 240, h: 54 },
+    pauseSettings: { x: cx + 30, y: 236, w: 240, h: 54 },
+    pauseRestart: { x: cx - 270, y: 308, w: 240, h: 50 },
+    pauseHelp: { x: cx + 30, y: 308, w: 240, h: 50 },
+    pauseMenu: { x: cx - 120, y: 382, w: 240, h: 48 },
+    // 设置 / 帮助面板
+    setMode: [0, 1, 2].map((i) => ({ x: cx - 310 + i * 210, y: 188, w: 196, h: 48 })),
+    setSize: [0, 1, 2].map((i) => ({ x: cx - 210 + i * 144, y: 302, w: 128, h: 46 })),
+    setMute: { x: cx - 230, y: 508, w: 200, h: 46 },
+    setBack: { x: cx + 30, y: 508, w: 200, h: 46 },
+    helpBack: { x: cx - 120, y: 520, w: 240, h: 52 },
   };
 }
 const UI = viewUI(GAME.WIDTH);
 
 const CONTROL_LABELS = { floating: '活动摇杆', fixed: '固定摇杆', dpad: '四按键' };
+const SIZE_LABELS = { small: '小', medium: '中', large: '大' };
 
-/** 操作控件几何（绘制与触控命中共用，按屏幕短边自适应 + 物理像素固定） */
+/** 操作控件几何：复用三端共享配置，按屏幕短边与用户档位自适应 */
 function controlGeometry(st) {
   const s = st.stageScale || 1;
-  const mode = st.controlMode || 'floating';
-  const shortCss = Number(st.shortSide) || GAME.HEIGHT * s;
-  const radiusCss = clamped(shortCss * 0.22, 88, 128);
-  const btnCss = clamped(shortCss * 0.17, 72, 96);
-  const gapCss = 8;
-  const marginCss = 38;
-  const cx = (radiusCss + marginCss) / s;
-  const cy = GAME.HEIGHT - (radiusCss + marginCss) / s;
-  const r = radiusCss / s;
-  const btn = btnCss / s;
-  const gap = gapCss / s;
+  const g = C.controlGeometry({
+    shortCss: Number(st.shortSide) || GAME.HEIGHT * s,
+    cssPerUnit: s,
+    mode: st.controlMode || 'floating',
+    size: st.joystickSize || 'medium',
+    worldHeight: GAME.HEIGHT,
+  });
   return {
-    mode, s, radiusCss, btnCss,
-    knobCss: radiusCss * 0.38,
-    travelCss: radiusCss * 0.68,
-    deadCss: 14,
-    fixed: { cx, cy, r, grabR: r * 1.35 },
-    dpad: [
-      { dir: 'up', x: cx - btn / 2, y: cy - btn * 1.5 - gap, w: btn, h: btn, ax: 0, ay: -1 },
-      { dir: 'down', x: cx - btn / 2, y: cy + btn * 0.5 + gap, w: btn, h: btn, ax: 0, ay: 1 },
-      { dir: 'left', x: cx - btn * 1.5 - gap, y: cy - btn / 2, w: btn, h: btn, ax: -1, ay: 0 },
-      { dir: 'right', x: cx + btn * 0.5 + gap, y: cy - btn / 2, w: btn, h: btn, ax: 1, ay: 0 },
-    ],
+    mode: g.mode, size: g.size, s,
+    radiusCss: g.radiusCss, btnCss: g.dpadCss,
+    knobCss: g.knobCss, travelCss: g.travelCss, deadCss: g.deadCss,
+    fixed: g.fixed,
+    dpad: g.dpadButtons,
   };
 }
 
@@ -157,11 +162,8 @@ function hitControl(x, y, st) {
     return d <= g.fixed.grabR ? 'stick' : null;
   }
   if (g.mode === 'dpad') {
-    const pad = 6 / g.s;
-    for (const b of g.dpad) {
-      if (x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - pad && y <= b.y + b.h + pad) return b.dir;
-    }
-    return null;
+    const b = C.hitDpadButton({ cssPerUnit: g.s, dpadButtons: g.dpad }, x, y);
+    return b ? b.dir : null;
   }
   return 'floating';
 }
@@ -691,8 +693,9 @@ function createRenderer(ctx, images) {
     if (s.zoneSlowTimer > 0) statuses.push('减速中');
     if (statuses.length) label(ctx, statuses.join(' · '), 18, 48, 13, P.amber);
 
+    const skillLeft = Math.min(858, Math.max(600, V - 560));
     SKILLS.forEach((skill, i) => {
-      const x = 858 + (i % 6) * 44;
+      const x = skillLeft + (i % 6) * 40;
       const y = 18 + Math.floor(i / 6) * 30;
       const lv = s.skillLevels[skill.id] || 0;
       const img = images[skill.icon];
@@ -730,11 +733,12 @@ function createRenderer(ctx, images) {
       label(ctx, text, x + 26, y + SET_CAPSULE_H / 2, 13, tier >= 2 ? set.colorHex : '#8FA2A8');
     });
 
-    // 广告刷新补给、操作模式与静音按钮
+    // 刷新补给、操作设置、静音与暂停按钮
     const refreshLeft = s.refreshLeft === undefined ? 2 : s.refreshLeft;
-    button(ctx, u.refreshPlay, `刷新×${refreshLeft}`, P.danger, refreshLeft > 0, 15);
-    button(ctx, u.controlPlay, CONTROL_LABELS[st.controlMode] || '活动摇杆', P.purple, true, 15);
-    button(ctx, u.mutePlay, st.muted ? '静音' : '音效', st.muted ? P.navy : P.teal, true, 15);
+    button(ctx, u.refreshPlay, `刷新×${refreshLeft}`, P.danger, refreshLeft > 0, 13);
+    button(ctx, u.controlPlay, '设置', P.purple, true, 13);
+    button(ctx, u.mutePlay, st.muted ? '静音' : '音效', st.muted ? P.navy : P.teal, true, 13);
+    button(ctx, u.pausePlay, '‖暂停', P.amber, true, 13);
     // 开局操作提示
     if (s.elapsed < 12) {
       ctx.save();
@@ -776,10 +780,12 @@ function createRenderer(ctx, images) {
     label(ctx, TAGLINE, V / 2, 190, 20, P.cream, 'center');
     button(ctx, u.start, '开始游戏', P.danger);
     const save = st.save;
-    button(ctx, u.muteMenu, save.muted ? '音效：关（点击开启）' : '音效：开（点击关闭）', P.teal, true, 19);
+    button(ctx, u.muteMenu, save.muted ? '音效：关（点击开启）' : '音效：开（点击关闭）', P.teal, true, 18);
     const mode = st.controlMode || 'floating';
-    button(ctx, u.controlMenu, `操作方式：${CONTROL_LABELS[mode] || '活动摇杆'}（点击切换）`, P.purple, true, 19);
-    button(ctx, u.rankMenu, '排行榜 / 本机纪录（查看）', P.navy, true, 19);
+    const size = st.joystickSize || 'medium';
+    button(ctx, u.controlMenu,
+      `操作设置：${CONTROL_LABELS[mode] || '活动摇杆'} · ${SIZE_LABELS[size] || '中'}`, P.purple, true, 18);
+    button(ctx, u.rankMenu, '排行榜 / 本机纪录（查看）', P.navy, true, 18);
 
     const panelX = (V - 760) / 2;
     rect(ctx, panelX, 478, 760, 150, rgba(0xe8dfcd, 0.96), P.navy, 3);
@@ -916,6 +922,65 @@ function createRenderer(ctx, images) {
     button(ctx, u.rankBack, '返回主菜单', P.navy);
   }
 
+  function drawPause(st) {
+    drawPlay(st);
+    const V = st.viewW || GAME.WIDTH;
+    const u = viewUI(st.viewW);
+    rect(ctx, 0, 0, V, GAME.HEIGHT, rgba(0x11181d, 0.82));
+    const px = V / 2 - 310;
+    rect(ctx, px, 168, 620, 300, rgba(0xf5efe2, 0.98), P.navy, 4);
+    label(ctx, st.autoPaused ? '已自动暂停' : '游戏暂停', V / 2, 206, 34, P.navy, 'center');
+    label(ctx, `坚持 ${formatTime(st.snapshot.elapsed)} · 精神值 ${st.snapshot.spirit}/${st.snapshot.maxSpirit}`,
+      V / 2, 250, 16, P.purple, 'center');
+    button(ctx, u.pauseResume, '继续游戏', P.danger, true, 18);
+    button(ctx, u.pauseSettings, '操作设置', P.teal, true, 18);
+    button(ctx, u.pauseRestart, '重新开始', P.navy, true, 18);
+    button(ctx, u.pauseHelp, '玩法说明', P.teal, true, 18);
+    button(ctx, u.pauseMenu, '返回主菜单', P.navy, true, 18);
+  }
+
+  function drawSettings(st) {
+    const V = st.viewW || GAME.WIDTH;
+    const u = viewUI(st.viewW);
+    rect(ctx, 0, 0, V, GAME.HEIGHT, rgba(0x11181d, 0.86));
+    const px = V / 2 - 380;
+    rect(ctx, px, 84, 760, 500, rgba(0xf5efe2, 0.98), P.mint, 4);
+    label(ctx, '操作设置', V / 2, 126, 34, P.navy, 'center');
+    label(ctx, '操作方式', V / 2, 160, 17, P.purple, 'center');
+    ['floating', 'fixed', 'dpad'].forEach((id, i) => {
+      button(ctx, u.setMode[i], CONTROL_LABELS[id], P.teal, st.controlMode === id, 17);
+    });
+    label(ctx, '摇杆 / 方向键大小（按机型自适应后再缩放）', V / 2, 274, 17, P.purple, 'center');
+    ['small', 'medium', 'large'].forEach((id, i) => {
+      button(ctx, u.setSize[i], SIZE_LABELS[id], P.navy, st.joystickSize === id, 17);
+    });
+    const sizing = C.controlSizing(st.shortSide || 390, st.joystickSize || 'medium');
+    label(ctx, `底盘直径约 ${Math.round(sizing.radiusCss * 2)} CSS px · 当前屏幕短边 ${Math.round(st.shortSide || 390)} px`,
+      V / 2, 396, 14, P.navy, 'center');
+    button(ctx, u.setMute, st.muted ? '音效：关' : '音效：开', P.teal, true, 18);
+    button(ctx, u.setBack, '完成返回', P.danger, true, 18);
+  }
+
+  function drawHelp(st) {
+    const V = st.viewW || GAME.WIDTH;
+    const u = viewUI(st.viewW);
+    rect(ctx, 0, 0, V, GAME.HEIGHT, rgba(0x11181d, 0.86));
+    const px = V / 2 - 400;
+    rect(ctx, px, 60, 800, 540, rgba(0xf5efe2, 0.98), P.navy, 4);
+    label(ctx, '玩法说明 · 关于与隐私', V / 2, 110, 32, P.navy, 'center');
+    const lines = [
+      '目标：躲开导师的查岗弹幕，撑得越久越好；精神值归零结束。',
+      '移动：活动摇杆 / 固定摇杆 / 四按键，可在操作设置随时调整。',
+      '补给：拾取青绿补给回精神、清弹或获得护身 / 免打扰 / 加速 / 缓弹。',
+      '成长：每 30 秒三选一，可升至 Lv3；同套 2 / 4 件激活主题协同。',
+      '暂停：右上角「‖暂停」，切出应用会自动暂停，回来继续即可。',
+      '适龄提示 8+ · 健康游戏忠告：适度游戏益脑，沉迷游戏伤身。',
+      '隐私：纯本地单机，纪录与设置仅存本机，不收集个人信息、不上传。',
+    ];
+    lines.forEach((s, i) => label(ctx, s, px + 36, 168 + i * 44, 15, P.navy));
+    button(ctx, u.helpBack, '明白了', P.danger, true, 18);
+  }
+
   function hitTest(x, y, screen, st) {
     const u = viewUI(st && st.viewW);
     if (screen === 'menu') {
@@ -924,9 +989,25 @@ function createRenderer(ctx, images) {
       if (hit(u.controlMenu, x, y)) return 'control';
       if (hit(u.rankMenu, x, y)) return 'leaderboard';
     } else if (screen === 'play') {
+      if (hit(u.pausePlay, x, y)) return 'pause';
       if (hit(u.mutePlay, x, y)) return 'mute';
       if (hit(u.controlPlay, x, y)) return 'control';
       if (hit(u.refreshPlay, x, y)) return 'refresh';
+    } else if (screen === 'pause') {
+      if (hit(u.pauseResume, x, y)) return 'resume';
+      if (hit(u.pauseSettings, x, y)) return 'settings';
+      if (hit(u.pauseRestart, x, y)) return 'retry';
+      if (hit(u.pauseHelp, x, y)) return 'help';
+      if (hit(u.pauseMenu, x, y)) return 'menu';
+    } else if (screen === 'settings') {
+      for (let i = 0; i < 3; i++) {
+        if (hit(u.setMode[i], x, y)) return `mode:${['floating', 'fixed', 'dpad'][i]}`;
+        if (hit(u.setSize[i], x, y)) return `size:${['small', 'medium', 'large'][i]}`;
+      }
+      if (hit(u.setMute, x, y)) return 'mute';
+      if (hit(u.setBack, x, y)) return 'settings_back';
+    } else if (screen === 'help') {
+      if (hit(u.helpBack, x, y)) return 'help_back';
     } else if (screen === 'upgrade') {
       for (let i = 0; i < u.card.length; i++) {
         if (hit(u.card[i], x, y)) return `card:${i}`;
@@ -952,11 +1033,14 @@ function createRenderer(ctx, images) {
     else if (st.screen === 'result') drawResult(st);
     else if (st.screen === 'revive') drawRevive(st);
     else if (st.screen === 'leaderboard') drawLeaderboard(st);
+    else if (st.screen === 'pause') drawPause(st);
+    else if (st.screen === 'settings') drawSettings(st);
+    else if (st.screen === 'help') drawHelp(st);
     else drawPlay(st);
     ctx.restore();
   }
 
-  return { draw, hitTest, hitControl, controlGeometry };
+  return { draw, hitTest, hitControl, controlGeometry, viewUI, UI, CONTROL_LABELS, SIZE_LABELS };
 }
 
-module.exports = { createRenderer, UI, viewUI, hitControl, controlGeometry, CONTROL_LABELS, formatTime, hex };
+module.exports = { createRenderer, UI, viewUI, hitControl, controlGeometry, CONTROL_LABELS, SIZE_LABELS, formatTime, hex };

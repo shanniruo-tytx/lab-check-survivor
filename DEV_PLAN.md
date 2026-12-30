@@ -120,5 +120,12 @@
 - **同步**：`miniprogram/game/renderer.js` 为控件几何唯一源，`tools/build_douyin.mjs` 同步至 `douyin/game/renderer.js`；`miniprogram/pages/index/index.js` 与 `douyin/game.js` 的 `applyViewport` 传 `shortSide`，`updateStick` 改读 `controlGeometry` 的 `deadCss`/`travelCss`。
 - **验证**：`typecheck` 0、59 单测、15 E2E、H5 build、`validate_miniprogram.mjs`、`validate_douyin.mjs` 48 项全过；844×390 实机截图 `qa/joystick_large_preview.png` 复核底盘直径 176 CSS px、行程 60 CSS px、摇杆头直径 67 CSS px，无页面错误。发布到公网链接需用户确认后再覆盖。
 
+### 迭代十三：自适应摇杆收档、用户可调设置与正式上线能力
+- **摇杆回退到合理尺寸**：迭代十二按短边 22% 放大（844×390 下 176px 直径）过大。新增三端共享 `src/config/controls.ts`，基准改为 `clamp(短边 × 0.145, 44, 68)` CSS px 半径（390px 短边下 56.5px 半径 / 113px 直径，平板/桌面封顶 136px），再由用户档位「小 0.78 / 中 1.0 / 大 1.28」缩放并总夹在 34–88px；四按键边长 `clamp(短边 × 0.13 × k, 44, 84)`。四按键锚点按自身跨度 `1.5×btn + gap` 单独计算，避免贴边/越界。
+- **用户可调设置与持久化**：三端统一「活动摇杆 / 固定摇杆（左下角）/ 四按键」与「小 / 中 / 大」；存档新增 `controlMode`、`joystickSize`（`StorageService`、小程序与抖音 `storage.js` 均做白名单校验与默认值回填），设置即时生效并预览实际 CSS 直径。H5 菜单「操作设置」与暂停面板「操作设置」共用 `showSettingsOverlay`（保留按钮只更新高亮，避免重建命中表竞态）。
+- **暂停与正式上线能力**：H5 战斗内新增右上角「‖ 暂停」按钮及 `Esc`/`P` 快捷键，暂停面板含继续 / 操作设置 / 玩法说明 / 重开 / 返回主菜单；`visibilitychange` 切后台自动暂停（移除 `blur` 以免与按键恢复竞争），暂停时清零时间累加器并清空触控输入。新增 `src/ui/OverlayMenus.ts`：玩法说明、关于与隐私（8+ 适龄提示、《健康游戏忠告》逐字文案、本地单机隐私说明、0 付费声明）、H5 本机 Top10 排行榜。`index.html` 补 `description`、`robots` 与 `referrer` 元信息。
+- **三端同步**：`tools/mp-entry.ts` 导出 `CONTROL_DEFAULTS` / `controlSizing` / `controlGeometry` / `hitDpadButton` / `isControlMode` / `isJoystickSize`；小程序 `renderer.js` 扩展至 9 渲染态（含 `pause`/`settings`/`help`/`about`）与暂停/设置按钮，`pages/index/index.js` 与抖音 `game.js` 同步切后台自动暂停与设置持久化，`tools/build_douyin.mjs` 自动同步渲染器。
+- **验证**：`typecheck` 0、59 单测、17 E2E（2.4m 全过）、H5 build、`validate_miniprogram.mjs`、`validate_douyin.mjs` 55 项全过；844×390 实机截图 `qa/ui_*.png` 逐张复核菜单、设置、暂停、排行、关于、帮助与三种操作模式，0 页面错误。
+
 ## 明确不做
 科研模拟、摸鱼小游戏、逃离实验室、剧情任务、复杂养成、账号体系、商城、内购/支付、联网对战、永久属性。（迭代十起新增广告位接口与本机排行榜；全服排行榜待云服务确认开通。）

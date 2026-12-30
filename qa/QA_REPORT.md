@@ -148,4 +148,15 @@
 | 小程序 / 抖音 | 通过 | `controlGeometry()` 同步短边自适应，四按键 62→72~96 CSS px、边距 38px；`updateStick()` 读取 `deadCss`/`travelCss`，`applyViewport()` 传 `shortSide`；`tools/build_douyin.mjs` 自动同步渲染器 |
 | 视觉与交互复核 | 通过 | 844×390 无头 Chrome 触屏拖动截图 `qa/joystick_large_preview.png`，摇杆明显放大且居中清晰，0 页面错误 |
 | 回归 | 通过 | `typecheck` 0、59 单测、15 E2E（2.4m 全过，含修正后的 `e2e/mobile.spec.ts` 摇杆物理尺寸断言）、H5 build、`validate_miniprogram.mjs`、`validate_douyin.mjs` 48 项全过 |
-| 发布状态 | 待用户确认 | 改动已完成并验证于本地；公网 H5 与 GitHub Pages 是否覆盖发布待用户确认 |
+| 发布状态 | 已上线 | 用户确认后覆盖 WorkBuddy 分享链接（verified=true，HTTP 200）与 GitHub Pages（Actions run 52454987643 成功，首页加载 `index-CqFO-hCH.js`）；远端 tree 385 个文件 SHA 与本地完全一致 |
+
+## 14. 迭代十三：自适应摇杆收档、用户设置与正式上线能力
+| 项目 | 结果 | 证据 |
+|---|---|---|
+| 摇杆尺寸 | 通过 | `src/config/controls.ts` 基准 `clamp(短边×0.145,44,68)` CSS px 半径 × 用户档位(0.78/1/1.28)，总夹 34–88px；844×390 中档约 113px 直径（不再 176px），大档约 145px、小档约 88px；三端共用同一函数 |
+| 操作模式与持久化 | 通过 | 活动摇杆 / 固定摇杆 / 四按键 + 小/中/大，H5 菜单与暂停面板均可调并实时预览；存档 `controlMode`/`joystickSize` 白名单校验，`e2e/mobile.spec.ts` 验证切换与 localStorage 持久化 |
+| 暂停与失焦保护 | 通过 | 右上角暂停按钮、`Esc`/`P` 快捷键、继续/重开/返回主页；`visibilitychange` 切后台自动暂停，暂停清零累加器并清空触控；`e2e/mobile.spec.ts` 验证冻结与恢复，去掉 `blur` 监听消除与按键恢复竞争 |
+| 正式上线 UI | 通过 | `src/ui/OverlayMenus.ts` 提供玩法说明、关于与隐私（8+ 适龄提示、《健康游戏忠告》逐字文案、本地单机隐私说明、无付费）、H5 本机 Top10 排行榜；`index.html` 补 SEO/robots/referrer；小程序/抖音 9 渲染态与切后台自动暂停 |
+| 视觉复核 | 通过 | 844×390 无头 Chrome 截图 `qa/ui_menu.png`、`ui_settings.png`、`ui_pause.png`、`ui_leaderboard.png`、`ui_about.png`、`ui_help.png`、`ui_play_joystick.png`、`ui_fixed.png`、`ui_dpad.png` 逐张检查，修正关于面板文字重叠与四按键贴边，0 页面错误 |
+| 回归 | 通过 | `typecheck` 0、59 单测、17 E2E（2.4m 全过）、H5 build、`validate_miniprogram.mjs`、`validate_douyin.mjs` 55 项全过 |
+| 发布状态 | 待同步 | 本地验证完成后覆盖两个公网 H5 链接与 GitHub Pages；微信小程序试用版需应用卡「分享」→「更新」 |

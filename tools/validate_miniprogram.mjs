@@ -47,7 +47,7 @@ globalThis.wx = {
 };
 
 const SIM = require(join(mp, 'game/sim.js'));
-const { createRenderer, UI, viewUI, hitControl, controlGeometry, formatTime } = require(join(mp, 'game/renderer.js'));
+const { createRenderer, UI, viewUI, hitControl, controlGeometry, formatTime, SIZE_LABELS } = require(join(mp, 'game/renderer.js'));
 const storage = require(join(mp, 'game/storage.js'));
 const ads = require(join(mp, 'game/ads.js'));
 const leaderboard = require(join(mp, 'game/leaderboard.js'));
@@ -97,7 +97,7 @@ const base = {
   adDemo: true, leaderboard: { list: [], source: 'local' },
 };
 for (const viewW of [SIM.GAME.WIDTH, 1320]) {
-  for (const screen of ['menu', 'play', 'upgrade', 'result', 'revive', 'leaderboard']) {
+  for (const screen of ['menu', 'play', 'upgrade', 'result', 'revive', 'leaderboard', 'pause', 'settings', 'help']) {
     renderer.draw(Object.assign({}, base, { screen, viewW }));
   }
 }
@@ -138,21 +138,42 @@ for (let dir = 0; dir < 4; dir++) renderer.draw(Object.assign({}, base, { screen
 const idleCalls = drawCalls.filter((a) => a[0] && a[0]._key === 'player_idle');
 if (idleCalls.length !== 4 || idleCalls.some((a) => a[1] !== 0)) throw new Error('player_idle 单列帧坐标错误');
 
-// 三种操作控件命中
-const fixedState = Object.assign({}, base, { screen: 'play', stageScale: 0.6, controlMode: 'fixed' });
+// 三种操作控件命中 + 按短边自适应与三档大小
+const fixedState = Object.assign({}, base, {
+  screen: 'play', stageScale: 390 / 648, shortSide: 390, controlMode: 'fixed', joystickSize: 'medium',
+});
 const fg = controlGeometry(fixedState);
 if (hitControl(fg.fixed.cx, fg.fixed.cy, fixedState) !== 'stick') throw new Error('固定摇杆中心未命中');
 if (hitControl(500, 300, fixedState) !== null) throw new Error('固定摇杆范围过大');
-if (fg.radiusCss < 88 || fg.travelCss <= 55 || fg.knobCss <= 30) throw new Error('摇杆物理尺寸偏小');
-const largeState = Object.assign({}, fixedState, { shortSide: 430 });
-if (!(controlGeometry(largeState).radiusCss > fg.radiusCss)) throw new Error('摇杆未随屏幕短边自适应放大');
+if (fg.radiusCss < 44 || fg.radiusCss > 68) throw new Error(`390px 手机中档摇杆半径应合理自适应，实际 ${fg.radiusCss}`);
+if (fg.knobCss < 15 || fg.travelCss <= fg.deadCss) throw new Error('摇杆头/行程尺寸异常');
+const smallG = controlGeometry(Object.assign({}, fixedState, { joystickSize: 'small' }));
+const largeG = controlGeometry(Object.assign({}, fixedState, { joystickSize: 'large' }));
+if (!(smallG.radiusCss < fg.radiusCss && fg.radiusCss < largeG.radiusCss)) throw new Error('摇杆大小三档未生效');
+const tabletG = controlGeometry(Object.assign({}, fixedState, { shortSide: 768 }));
+if (!(tabletG.radiusCss > fg.radiusCss && tabletG.radiusCss <= 68)) throw new Error('大屏短边自适应或上限异常');
 const dpadState = Object.assign({}, base, { screen: 'play', stageScale: 0.6, controlMode: 'dpad' });
 const dg = controlGeometry(dpadState);
-if (dg.btnCss < 72) throw new Error('四按键物理尺寸偏小');
+if (dg.btnCss < 44) throw new Error('四按键物理尺寸偏小');
 for (const b of dg.dpad) {
   if (hitControl(b.x + b.w / 2, b.y + b.h / 2, dpadState) !== b.dir) throw new Error(`四按键 ${b.dir} 命中错误`);
+  if (b.x < 0 || b.y < 0 || b.x + b.w > SIM.GAME.WIDTH || b.y + b.h > SIM.GAME.HEIGHT) {
+    throw new Error(`四按键 ${b.dir} 越界`);
+  }
 }
 if (hitControl(600, 300, Object.assign({}, base, { controlMode: 'floating' })) !== 'floating') throw new Error('活动摇杆命中错误');
+
+// 暂停 / 设置 / 帮助界面与按钮命中
+if (renderer.hitTest(UI.pausePlay.x + 10, UI.pausePlay.y + 10, 'play') !== 'pause') throw new Error('战斗暂停按钮命中错误');
+if (renderer.hitTest(UI.pauseResume.x + 10, UI.pauseResume.y + 10, 'pause') !== 'resume') throw new Error('继续游戏按钮命中错误');
+if (renderer.hitTest(UI.pauseSettings.x + 10, UI.pauseSettings.y + 10, 'pause') !== 'settings') throw new Error('暂停设置按钮命中错误');
+if (renderer.hitTest(UI.setMode[2].x + 10, UI.setMode[2].y + 10, 'settings') !== 'mode:dpad') throw new Error('设置操作模式按钮命中错误');
+if (renderer.hitTest(UI.setSize[0].x + 10, UI.setSize[0].y + 10, 'settings') !== 'size:small') throw new Error('设置摇杆大小按钮命中错误');
+if (renderer.hitTest(UI.helpBack.x + 10, UI.helpBack.y + 10, 'help') !== 'help_back') throw new Error('帮助返回按钮命中错误');
+if (Object.keys(SIZE_LABELS).length !== 3) throw new Error('摇杆大小档位标签缺失');
+storage.setJoystickSize('large');
+if (storage.load().joystickSize !== 'large') throw new Error('摇杆大小存档失败');
+storage.setJoystickSize('medium');
 
 // 反应气泡台词：补给吐槽 / 受击补刀与来源 id 严格对应，且小程序渲染层确实绘出气泡图标
 for (const p of SIM.PICKUPS) {
@@ -230,4 +251,4 @@ if (low.rank !== 1 || high.rank !== 1 || high.list.length !== 2 ||
   throw new Error('排行榜写入或排序错误');
 }
 
-console.log(`miniprogram validation ok: ${keys.length} textures, ${events} sim events, 6 render states, 3 control modes, pickup/hit quotes, ads/leaderboard`);
+console.log(`miniprogram validation ok: ${keys.length} textures, ${events} sim events, 9 render states, 3 control modes, 3 joystick sizes, pause/settings, pickup/hit quotes, ads/leaderboard`);

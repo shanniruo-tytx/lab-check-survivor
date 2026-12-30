@@ -27,9 +27,12 @@ __export(mp_entry_exports, {
   ATTACK_BY_ID: () => ATTACK_BY_ID,
   BOSS_QUOTES: () => BOSS_QUOTES,
   BULLET_TEXTURES: () => BULLET_TEXTURES,
+  CONTROL_DEFAULTS: () => CONTROL_DEFAULTS,
+  CONTROL_MODES: () => CONTROL_MODES,
   DIFFICULTY: () => DIFFICULTY,
   GAME: () => GAME,
   HIT_QUOTES: () => HIT_QUOTES,
+  JOYSTICK_SIZES: () => JOYSTICK_SIZES,
   PICKUPS: () => PICKUPS,
   PICKUP_BY_ID: () => PICKUP_BY_ID,
   PICKUP_QUOTES: () => PICKUP_QUOTES,
@@ -47,6 +50,11 @@ __export(mp_entry_exports, {
   TEXTURES: () => TEXTURES,
   TITLES: () => TITLES,
   achievementsFor: () => achievementsFor,
+  controlGeometry: () => controlGeometry,
+  controlSizing: () => controlSizing,
+  hitDpadButton: () => hitDpadButton,
+  isControlMode: () => isControlMode,
+  isJoystickSize: () => isJoystickSize,
   setCount: () => setCount,
   titleFor: () => titleFor
 });
@@ -1881,6 +1889,91 @@ var Simulation = class {
     return ATTACK_BY_ID[id];
   }
 };
+
+// src/config/controls.ts
+var CONTROL_MODES = [
+  { id: "floating", label: "\u6D3B\u52A8\u6447\u6746", hint: "\u70B9\u6309\u5C4F\u5E55\u4EFB\u610F\u4F4D\u7F6E\uFF0C\u6447\u6746\u8DDF\u968F\u62C7\u6307\u51FA\u73B0" },
+  { id: "fixed", label: "\u56FA\u5B9A\u6447\u6746", hint: "\u5DE6\u4E0B\u89D2\u56FA\u5B9A\u4F4D\u7F6E\uFF0C\u9002\u5408\u4E60\u60EF\u624B\u67C4\u5E03\u5C40" },
+  { id: "dpad", label: "\u56DB\u6309\u952E", hint: "\u5DE6\u4E0B\u89D2\u56DB\u65B9\u5411\u952E\uFF0C\u70B9\u6309\u5373\u79FB\u52A8" }
+];
+var JOYSTICK_SIZES = [
+  { id: "small", label: "\u5C0F", scale: 0.78 },
+  { id: "medium", label: "\u4E2D", scale: 1 },
+  { id: "large", label: "\u5927", scale: 1.28 }
+];
+var CONTROL_DEFAULTS = {
+  controlMode: "floating",
+  joystickSize: "medium"
+};
+function isControlMode(v) {
+  return v === "floating" || v === "fixed" || v === "dpad";
+}
+function isJoystickSize(v) {
+  return v === "small" || v === "medium" || v === "large";
+}
+function clamp2(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+function controlSizing(shortCss, size) {
+  var _a, _b;
+  const k = (_b = (_a = JOYSTICK_SIZES.find((s) => s.id === size)) == null ? void 0 : _a.scale) != null ? _b : 1;
+  const base = clamp2((Number(shortCss) || 390) * 0.145, 44, 68);
+  const radiusCss = clamp2(base * k, 34, 88);
+  return {
+    radiusCss,
+    travelCss: radiusCss * 0.68,
+    knobCss: radiusCss * 0.36,
+    deadCss: 11,
+    dpadCss: clamp2((Number(shortCss) || 390) * 0.13 * k, 44, 84),
+    gapCss: 6,
+    marginCss: 24
+  };
+}
+function controlGeometry(opts) {
+  const u = Math.max(0.05, Number(opts.cssPerUnit) || 1);
+  const size = {
+    ...controlSizing(opts.shortCss, opts.size),
+    mode: opts.mode,
+    size: opts.size,
+    cssPerUnit: u,
+    radius: 0,
+    travel: 0,
+    knob: 0,
+    dead: 0,
+    dpad: 0,
+    gap: 0,
+    fixed: { cx: 0, cy: 0, r: 0, grabR: 0 },
+    dpadButtons: []
+  };
+  const S = (css) => css / u;
+  size.radius = S(size.radiusCss);
+  size.travel = S(size.travelCss);
+  size.knob = S(size.knobCss);
+  size.dead = S(size.deadCss);
+  size.dpad = S(size.dpadCss);
+  size.gap = S(size.gapCss);
+  const margin = S(size.marginCss);
+  const anchor = opts.mode === "dpad" ? size.dpad * 1.5 + size.gap : size.radius;
+  const cx = anchor + margin;
+  const cy = opts.worldHeight - anchor - margin;
+  size.fixed = { cx, cy, r: size.radius, grabR: size.radius * 1.35 };
+  const btn = size.dpad;
+  const gap = size.gap;
+  size.dpadButtons = [
+    { dir: "up", x: cx - btn / 2, y: cy - btn * 1.5 - gap, w: btn, h: btn, ax: 0, ay: -1 },
+    { dir: "down", x: cx - btn / 2, y: cy + btn * 0.5 + gap, w: btn, h: btn, ax: 0, ay: 1 },
+    { dir: "left", x: cx - btn * 1.5 - gap, y: cy - btn / 2, w: btn, h: btn, ax: -1, ay: 0 },
+    { dir: "right", x: cx + btn * 0.5 + gap, y: cy - btn / 2, w: btn, h: btn, ax: 1, ay: 0 }
+  ];
+  return size;
+}
+function hitDpadButton(g, x, y) {
+  const pad = 6 / g.cssPerUnit;
+  for (const b of g.dpadButtons) {
+    if (x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - pad && y <= b.y + b.h + pad) return b;
+  }
+  return null;
+}
 
 // src/config/assets.ts
 var TEXTURES = {

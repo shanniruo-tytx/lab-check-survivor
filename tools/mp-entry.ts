@@ -1,6 +1,10 @@
 /** 微信小程序构建入口：只导出纯模拟层与配置，不含任何 Phaser / DOM 依赖 */
 export { Simulation } from '../src/systems/Simulation';
 export { GAME } from '../src/config/game';
+export {
+  CONTROL_MODES, JOYSTICK_SIZES, CONTROL_DEFAULTS,
+  isControlMode, isJoystickSize, controlSizing, controlGeometry, hitDpadButton,
+} from '../src/config/controls';
 export { ATTACKS, ATTACK_BY_ID } from '../src/config/attacks';
 export { PICKUPS, PICKUP_BY_ID } from '../src/config/pickups';
 export {

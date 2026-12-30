@@ -1,12 +1,13 @@
 /** 本地存档：仅最高纪录、成就与静音，与 H5 版存档结构兼容 */
-const { GAME, titleFor } = require('./sim');
+const { GAME, titleFor, CONTROL_DEFAULTS, isControlMode, isJoystickSize } = require('./sim');
 
 const DEFAULT_SAVE = {
   version: 1, bestSeconds: 0, bestTitle: '暂无纪录',
   bestHits: 0, bestCleared: 0, runs: 0, achievements: [], muted: false,
-  controlMode: 'floating',
+  ...CONTROL_DEFAULTS,
 };
 const CONTROL_MODES = ['floating', 'fixed', 'dpad'];
+const JOYSTICK_SIZES = ['small', 'medium', 'large'];
 
 function load() {
   try {
@@ -17,7 +18,8 @@ function load() {
     return Object.assign({}, DEFAULT_SAVE, parsed, {
       version: 1,
       achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
-      controlMode: CONTROL_MODES.includes(parsed.controlMode) ? parsed.controlMode : 'floating',
+      controlMode: isControlMode(parsed.controlMode) ? parsed.controlMode : CONTROL_DEFAULTS.controlMode,
+      joystickSize: isJoystickSize(parsed.joystickSize) ? parsed.joystickSize : CONTROL_DEFAULTS.joystickSize,
     });
   } catch (_) {
     return Object.assign({}, DEFAULT_SAVE, { achievements: [] });
@@ -44,6 +46,13 @@ function setControlMode(mode) {
   return data;
 }
 
+function setJoystickSize(size) {
+  const data = load();
+  data.joystickSize = JOYSTICK_SIZES.includes(size) ? size : 'medium';
+  save(data);
+  return data;
+}
+
 function recordRun(summary, newAchievements) {
   const data = load();
   const isNewBest = summary.seconds > data.bestSeconds;
@@ -59,4 +68,4 @@ function recordRun(summary, newAchievements) {
   return { data, isNewBest };
 }
 
-module.exports = { load, save, setMuted, setControlMode, recordRun };
+module.exports = { load, save, setMuted, setControlMode, setJoystickSize, recordRun };

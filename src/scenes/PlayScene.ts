@@ -1,5 +1,9 @@
 import Phaser from 'phaser';
 import { ATTACK_BY_ID, type AttackId } from '../config/attacks';
+import {
+  controlGeometry, hitDpadButton,
+  type ControlGeometry, type ControlMode, type JoystickSize,
+} from '../config/controls';
 import { PICKUP_BY_ID, type PickupKind } from '../config/pickups';
 import { TEXTURES } from '../config/assets';
 import { DIFFICULTY } from '../config/difficulty';
@@ -9,7 +13,11 @@ import { Simulation, type SimEvent, type Snapshot, type Telegraph } from '../sys
 import { isRealAdConfigured, requestReward } from '../systems/AdProvider';
 import { formatTime } from '../systems/ShareCard';
 import { SoundSystem } from '../systems/SoundSystem';
-import { StorageService } from '../systems/StorageService';
+import { StorageService, type SaveData } from '../systems/StorageService';
+import {
+  showHelpOverlay, showPauseOverlay, showSettingsOverlay,
+  type OverlayHandle,
+} from '../ui/OverlayMenus';
 import { createPanel, drawPixelFrame, PALETTE, textStyle } from '../ui/PixelUI';
 
 interface BulletSlot {
@@ -70,13 +78,22 @@ export class PlayScene extends Phaser.Scene {
   private upgradeOverlay?: Phaser.GameObjects.Container;
   private reviveOverlay?: Phaser.GameObjects.Container;
   private refreshBtnText!: Phaser.GameObjects.Text;
+  private pauseBtn!: Phaser.GameObjects.Text;
+  private pauseOverlay?: OverlayHandle;
+  private settingsOverlay?: OverlayHandle;
+  private helpOverlay?: OverlayHandle;
+  private manualPause = false;
   private adPending = false;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  /** 触屏跟随式虚拟摇杆：按下点即圆心，拖动映射为模拟层方向 */
+  /** 触屏虚拟控件：活动跟随 / 固定摇杆 / 四按键，尺寸按机型短边与用户档位自适应 */
+  private settings!: SaveData;
+  private controlMode: ControlMode = 'floating';
+  private joystickSize: JoystickSize = 'medium';
   private joystickGfx!: Phaser.GameObjects.Graphics;
   private touchPointerId: number | null = null;
   private touchOrigin = { x: 0, y: 0 };
   private touchVec = { dx: 0, dy: 0 };
+  private dpadPtrs = new Map<number, string>();
 
   constructor() {
     super('Play');
@@ -91,7 +108,18 @@ export class PlayScene extends Phaser.Scene {
     this.clearRings = [];
     this.upgradeOverlay = undefined;
     this.reviveOverlay = undefined;
+    this.pauseOverlay?.destroy();
+    this.settingsOverlay?.destroy();
+    this.helpOverlay?.destroy();
+    this.pauseOverlay = undefined;
+    this.settingsOverlay = undefined;
+    this.helpOverlay = undefined;
+    this.manualPause = false;
     this.adPending = false;
+    this.settings = new StorageService().load();
+    this.controlMode = this.settings.controlMode;
+    this.joystickSize = this.settings.joystickSize;
+    this.dpadPtrs.clear();
     // Phaser 复用 Scene 实例：必须清空对象池引用，避免持有上一局已销毁的 GameObject
     this.bulletSlots = [];
     this.pickupSlots = [];
@@ -109,7 +137,7 @@ export class PlayScene extends Phaser.Scene {
   create(): void {
     const data = this.scene.settings.data as { muted?: boolean } | undefined;
     this.sfx = new SoundSystem(this);
-    this.sfx.setMuted(Boolean(data?.muted ?? new StorageService().load().muted));
+    this.sfx.setMuted(Boolean(data?.muted ?? this.settings.muted));
 
     this.drawLab();
     this.telegraphGfx = this.add.graphics().setDepth(15);
@@ -156,7 +184,7 @@ export class PlayScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     if (this.transitioning) return;
     const frameDt = Math.min(delta / 1000, GAME.MAX_FRAME_DELTA);
-    if (this.adPending) this.accumulator = 0;
+    if (this.adPending || this.manualPause) this.accumulator = 0;
     else this.accumulator += frameDt;
     const input = this.readInput();
     while (this.accumulator >= GAME.FIXED_DT) {
@@ -177,12 +205,13 @@ export class PlayScene extends Phaser.Scene {
     this.syncSprites();
     this.drawOverlays();
     this.renderHud();
-    this.drawJoystick();
+    this.drawControls();
   }
 
   private bindInput(): void {
     const kb = this.input.keyboard;
     if (kb) {
+      kb.removeAllListeners();
       this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT') as Record<string, Phaser.Input.Keyboard.Key>;
       const onChoice = (idx: number) => {
         const choices = this.sim.pendingChoices;
@@ -192,24 +221,49 @@ export class PlayScene extends Phaser.Scene {
       kb.on('keydown-TWO', () => onChoice(1));
       kb.on('keydown-THREE', () => onChoice(2));
       kb.on('keydown-R', () => this.requestRefresh());
+      kb.on('keydown-ESC', () => this.togglePause());
+      kb.on('keydown-P', () => this.togglePause());
     }
 
-    // 多点触控：主指针拖动虚拟摇杆，其余指针可点击升级卡片
+    // 多点触控：主指针控制虚拟摇杆/方向键，其余指针可点击升级卡片与 HUD 按钮
     this.input.addPointer(2);
     this.joystickGfx = this.add.graphics().setDepth(90);
     const onDown = (p: Phaser.Input.Pointer) => {
-      if (this.sim.paused || this.sim.dead || this.transitioning || this.touchPointerId !== null) return;
+      if (this.manualPause || this.sim.paused || this.sim.dead || this.sim.reviveOffer
+        || this.transitioning || this.adPending) return;
+      // 排除 HUD（含暂停）与右下角刷新补给按钮，避免点按钮同时起摇杆
+      if (p.y <= HUD_HEIGHT + 8) return;
+      if (p.x >= GAME.WIDTH - 180 && p.y >= GAME.HEIGHT - 92) return;
+      const g = this.controlGeom();
+      if (this.controlMode === 'dpad') {
+        const b = hitDpadButton(g, p.x, p.y);
+        if (b) this.dpadPtrs.set(p.id, b.dir);
+        return;
+      }
+      if (this.controlMode === 'fixed') {
+        if (Math.hypot(p.x - g.fixed.cx, p.y - g.fixed.cy) > g.fixed.grabR) return;
+        this.touchPointerId = p.id;
+        this.touchOrigin = { x: g.fixed.cx, y: g.fixed.cy };
+        this.touchVec = { dx: 0, dy: 0 };
+        return;
+      }
+      if (this.touchPointerId !== null) return;
       this.touchPointerId = p.id;
       this.touchOrigin = { x: p.x, y: p.y };
       this.touchVec = { dx: 0, dy: 0 };
     };
     const onMove = (p: Phaser.Input.Pointer) => {
+      if (this.controlMode === 'dpad' && this.dpadPtrs.has(p.id)) {
+        const b = hitDpadButton(this.controlGeom(), p.x, p.y);
+        if (b) this.dpadPtrs.set(p.id, b.dir);
+        else this.dpadPtrs.delete(p.id);
+        return;
+      }
       if (p.id !== this.touchPointerId) return;
       const ox = p.x - this.touchOrigin.x;
       const oy = p.y - this.touchOrigin.y;
       const len = Math.hypot(ox, oy);
-      // 摇杆尺寸按屏幕物理像素与短边自适应，不随画布 FIT 缩放而变小
-      const m = this.joystickMetrics();
+      const m = this.controlGeom();
       if (len <= m.dead) {
         this.touchVec = { dx: 0, dy: 0 };
       } else {
@@ -218,10 +272,16 @@ export class PlayScene extends Phaser.Scene {
       }
     };
     const onUp = (p: Phaser.Input.Pointer) => {
+      this.dpadPtrs.delete(p.id);
       if (p.id !== this.touchPointerId) return;
       this.touchPointerId = null;
       this.touchVec = { dx: 0, dy: 0 };
     };
+    const onVisibility = () => {
+      if (document.hidden) this.pauseGame(true);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     this.input.on('pointerdown', onDown);
     this.input.on('pointermove', onMove);
     this.input.on('pointerup', onUp);
@@ -229,6 +289,7 @@ export class PlayScene extends Phaser.Scene {
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       kb?.removeAllListeners();
+      document.removeEventListener('visibilitychange', onVisibility);
       this.input.off('pointerdown', onDown);
       this.input.off('pointermove', onMove);
       this.input.off('pointerup', onUp);
@@ -237,49 +298,169 @@ export class PlayScene extends Phaser.Scene {
   }
 
   private readInput(): { dx: number; dy: number } {
-    if (!this.keys || this.sim.paused || this.sim.dead) return { dx: 0, dy: 0 };
+    if (!this.keys || this.manualPause || this.sim.paused || this.sim.dead || this.sim.reviveOffer) {
+      return { dx: 0, dy: 0 };
+    }
     const k = this.keys;
-    const dx = (k.D?.isDown || k.RIGHT?.isDown ? 1 : 0) - (k.A?.isDown || k.LEFT?.isDown ? 1 : 0);
-    const dy = (k.S?.isDown || k.DOWN?.isDown ? 1 : 0) - (k.W?.isDown || k.UP?.isDown ? 1 : 0);
-    if (dx !== 0 || dy !== 0) return { dx, dy };
-    return { dx: this.touchVec.dx, dy: this.touchVec.dy };
+    const kdx = (k.D?.isDown || k.RIGHT?.isDown ? 1 : 0) - (k.A?.isDown || k.LEFT?.isDown ? 1 : 0);
+    const kdy = (k.S?.isDown || k.DOWN?.isDown ? 1 : 0) - (k.W?.isDown || k.UP?.isDown ? 1 : 0);
+    if (kdx !== 0 || kdy !== 0) return { dx: kdx, dy: kdy };
+    let dx = this.touchVec.dx;
+    let dy = this.touchVec.dy;
+    if (this.dpadPtrs.size > 0) {
+      dx = 0;
+      dy = 0;
+      for (const dir of this.dpadPtrs.values()) {
+        if (dir === 'left') dx -= 1;
+        if (dir === 'right') dx += 1;
+        if (dir === 'up') dy -= 1;
+        if (dir === 'down') dy += 1;
+      }
+      const len = Math.hypot(dx, dy);
+      if (len > 1) return { dx: dx / len, dy: dy / len };
+    }
+    return { dx, dy };
   }
 
-  /** 屏幕 CSS 像素 → 逻辑像素的比例（Phaser displayScale = baseSize / canvasBounds） */
+  /** Phaser displayScale = baseSize / canvasBounds，故 1 逻辑单位对应 1/displayScale CSS px */
   private joystickScale(): number {
     return Math.max(0.2, Math.min(4, this.scale.displayScale.x || 1));
   }
 
-  /** 摇杆物理尺寸：按屏幕短边自适应（88~128 CSS px 半径），换算为逻辑像素 */
-  private joystickMetrics(): { radius: number; travel: number; knob: number; dead: number } {
-    const s = this.joystickScale();
+  private controlGeom(): ControlGeometry {
     const shortCss = Math.min(this.scale.displaySize.width, this.scale.displaySize.height) || 390;
-    const radiusCss = Math.max(88, Math.min(128, shortCss * 0.22));
-    return {
-      radius: radiusCss * s,
-      travel: radiusCss * 0.68 * s,
-      knob: radiusCss * 0.38 * s,
-      dead: 14 * s,
-    };
+    return controlGeometry({
+      shortCss,
+      cssPerUnit: 1 / this.joystickScale(),
+      mode: this.controlMode,
+      size: this.joystickSize,
+      worldHeight: GAME.HEIGHT,
+    });
   }
 
-  private drawJoystick(): void {
-    this.joystickGfx.clear();
-    if (this.touchPointerId === null) return;
-    const { x, y } = this.touchOrigin;
+  private clearTouchInput(): void {
+    this.touchPointerId = null;
+    this.touchVec = { dx: 0, dy: 0 };
+    this.dpadPtrs.clear();
+    this.joystickGfx?.clear();
+  }
+
+  /** 设置面板实时回调：立即应用新模式/尺寸/静音，不打断当前对局 */
+  applyControlSettings(data: SaveData): void {
+    this.settings = data;
+    this.controlMode = data.controlMode;
+    this.joystickSize = data.joystickSize;
+    this.sfx?.setMuted(data.muted);
+    this.clearTouchInput();
+  }
+
+  private drawControls(): void {
+    const g = this.joystickGfx;
+    g.clear();
+    if (this.manualPause || this.sim.paused || this.sim.dead || this.sim.reviveOffer) return;
+    const c = this.controlGeom();
     const s = this.joystickScale();
-    const m = this.joystickMetrics();
-    this.joystickGfx.fillStyle(0x0f171c, 0.55);
-    this.joystickGfx.lineStyle(3 * s, 0x4fd1a5, 0.9);
-    this.joystickGfx.fillCircle(x, y, m.radius);
-    this.joystickGfx.strokeCircle(x, y, m.radius);
-    this.joystickGfx.lineStyle(1.5 * s, 0x4fd1a5, 0.28);
-    this.joystickGfx.lineBetween(x - m.radius * 0.65, y, x + m.radius * 0.65, y);
-    this.joystickGfx.lineBetween(x, y - m.radius * 0.65, x, y + m.radius * 0.65);
-    this.joystickGfx.fillStyle(0x4fd1a5, 0.95);
-    this.joystickGfx.lineStyle(1.5 * s, 0xe8dfcd, 0.55);
-    this.joystickGfx.fillCircle(x + this.touchVec.dx * m.travel, y + this.touchVec.dy * m.travel, m.knob);
-    this.joystickGfx.strokeCircle(x + this.touchVec.dx * m.travel, y + this.touchVec.dy * m.travel, m.knob);
+    const drawStick = (x: number, y: number, active: boolean) => {
+      g.fillStyle(0x0f171c, active ? 0.55 : 0.36);
+      g.lineStyle(2.5 * s, 0x4fd1a5, active ? 0.95 : 0.6);
+      g.fillCircle(x, y, c.radius);
+      g.strokeCircle(x, y, c.radius);
+      g.lineStyle(1.2 * s, 0x4fd1a5, 0.25);
+      g.lineBetween(x - c.radius * 0.65, y, x + c.radius * 0.65, y);
+      g.lineBetween(x, y - c.radius * 0.65, x, y + c.radius * 0.65);
+      const kx = active ? this.touchVec.dx : 0;
+      const ky = active ? this.touchVec.dy : 0;
+      g.fillStyle(0x4fd1a5, active ? 0.95 : 0.5);
+      g.lineStyle(1.5 * s, 0xe8dfcd, 0.55);
+      g.fillCircle(x + kx * c.travel, y + ky * c.travel, c.knob);
+      g.strokeCircle(x + kx * c.travel, y + ky * c.travel, c.knob);
+    };
+    if (c.mode === 'floating') {
+      if (this.touchPointerId !== null) drawStick(this.touchOrigin.x, this.touchOrigin.y, true);
+      return;
+    }
+    if (c.mode === 'fixed') {
+      drawStick(c.fixed.cx, c.fixed.cy, this.touchPointerId !== null);
+      return;
+    }
+    const activeDirs = new Set(this.dpadPtrs.values());
+    for (const b of c.dpadButtons) {
+      const on = activeDirs.has(b.dir);
+      g.fillStyle(0x0f171c, on ? 0.8 : 0.42);
+      g.lineStyle(2 * s, 0x4fd1a5, on ? 1 : 0.7);
+      g.fillRect(b.x, b.y, b.w, b.h);
+      g.strokeRect(b.x, b.y, b.w, b.h);
+      const cx = b.x + b.w / 2;
+      const cy = b.y + b.h / 2;
+      const k = b.w * 0.22;
+      g.fillStyle(on ? 0xfff4e0 : 0x4fd1a5, 0.95);
+      g.fillTriangle(
+        cx + b.ax * k, cy + b.ay * k,
+        cx + (b.ax - b.ay) * k * 0.65, cy + (b.ay + b.ax) * k * 0.65,
+        cx + (b.ax + b.ay) * k * 0.65, cy + (b.ay - b.ax) * k * 0.65,
+      );
+    }
+  }
+
+  private pauseGame(auto = false): void {
+    if (this.manualPause || this.sim.paused || this.sim.dead || this.sim.reviveOffer
+      || this.transitioning || this.adPending) return;
+    this.manualPause = true;
+    this.clearTouchInput();
+    this.showPauseMenu(auto);
+  }
+
+  private resumeGame(): void {
+    this.manualPause = false;
+    this.pauseOverlay?.destroy();
+    this.pauseOverlay = undefined;
+    this.settingsOverlay?.destroy();
+    this.settingsOverlay = undefined;
+    this.helpOverlay?.destroy();
+    this.helpOverlay = undefined;
+    this.accumulator = 0;
+  }
+
+  private togglePause(): void {
+    if (this.manualPause) this.resumeGame();
+    else this.pauseGame(false);
+  }
+
+  private showPauseMenu(auto = false): void {
+    this.pauseOverlay?.destroy();
+    const s = this.sim.snapshot();
+    const backToPause = () => {
+      this.settingsOverlay?.destroy();
+      this.settingsOverlay = undefined;
+      this.helpOverlay?.destroy();
+      this.helpOverlay = undefined;
+      this.showPauseMenu(false);
+    };
+    this.pauseOverlay = showPauseOverlay(this, {
+      onResume: () => this.resumeGame(),
+      onSettings: () => {
+        this.pauseOverlay?.destroy();
+        this.pauseOverlay = undefined;
+        this.settingsOverlay = showSettingsOverlay(this, backToPause);
+      },
+      onHelp: () => {
+        this.pauseOverlay?.destroy();
+        this.pauseOverlay = undefined;
+        this.helpOverlay = showHelpOverlay(this, backToPause);
+      },
+      onRestart: () => {
+        this.resumeGame();
+        this.scene.restart({ muted: this.settings.muted });
+      },
+      onMenu: () => {
+        this.resumeGame();
+        this.scene.start('Menu');
+      },
+      elapsed: s.elapsed,
+      spirit: s.spirit,
+      maxSpirit: s.maxSpirit,
+      auto,
+    });
   }
 
   private drawLab(): void {
@@ -401,6 +582,15 @@ export class PlayScene extends Phaser.Scene {
         resolution: 3,
       })).setOrigin(0.5).setDepth(86).setInteractive({ useHandCursor: true });
     this.refreshBtnText.on('pointerdown', () => this.requestRefresh());
+
+    this.pauseBtn = this.add.text(GAME.WIDTH - 10, 24, '‖ 暂停', textStyle(15, '#FFF4E0', {
+      backgroundColor: '#34434B',
+      stroke: '#75C9A5',
+      strokeThickness: 2,
+      padding: { x: 8, y: 6 },
+      resolution: 3,
+    })).setOrigin(1, 0.5).setDepth(86).setInteractive({ useHandCursor: true });
+    this.pauseBtn.on('pointerdown', () => this.togglePause());
   }
 
   private syncSprites(): void {
@@ -854,9 +1044,9 @@ export class PlayScene extends Phaser.Scene {
     if (s.zoneSlowTimer > 0) statuses.push('减速中');
     this.statusText.setText(statuses.join(' · '));
 
-    // 12 项能力：两行六列 + 等级角标 + 冷却
+    // 12 项能力：两行六列 + 等级角标 + 冷却（右上角留出暂停按钮空间）
     SKILLS.forEach((skill, i) => {
-      const x = 858 + (i % 6) * 44;
+      const x = 838 + (i % 6) * 40;
       const y = 18 + Math.floor(i / 6) * 30;
       const lv = s.skillLevels[skill.id];
       let icon = this.skillIcons.get(skill.id);
@@ -1092,7 +1282,7 @@ export class PlayScene extends Phaser.Scene {
     this.closeUpgradeOverlay();
     this.touchPointerId = null;
     this.touchVec = { dx: 0, dy: 0 };
-    this.joystickGfx?.clear();
+    this.clearTouchInput();
     const layer = this.add.container(0, 0).setDepth(100);
     const dim = this.add.graphics();
     dim.fillStyle(0x11181d, 0.82);
@@ -1172,7 +1362,7 @@ export class PlayScene extends Phaser.Scene {
     this.closeReviveOverlay();
     this.touchPointerId = null;
     this.touchVec = { dx: 0, dy: 0 };
-    this.joystickGfx?.clear();
+    this.clearTouchInput();
     const layer = this.add.container(0, 0).setDepth(100);
     const dim = this.add.graphics();
     dim.fillStyle(0x11181d, 0.78);
@@ -1255,7 +1445,7 @@ export class PlayScene extends Phaser.Scene {
     this.closeReviveOverlay();
     this.touchPointerId = null;
     this.touchVec = { dx: 0, dy: 0 };
-    this.joystickGfx?.clear();
+    this.clearTouchInput();
     this.floatTexts.forEach((t) => t.destroy());
     this.floatTexts = [];
     this.sfx.play('gameover');
@@ -1268,6 +1458,23 @@ export class PlayScene extends Phaser.Scene {
   /** 供 E2E / 调试读取当前运行状态 */
   get debugState() {
     return this.sim.snapshot();
+  }
+
+  /** 供 E2E 核验控制模式、摇杆尺寸与暂停状态 */
+  get debugControls() {
+    const c = this.controlGeom();
+    return {
+      mode: this.controlMode,
+      size: this.joystickSize,
+      manualPause: this.manualPause,
+      radiusCss: c.radiusCss,
+      travelCss: c.travelCss,
+      knobCss: c.knobCss,
+      dpadCss: c.dpadCss,
+      pauseVisible: this.pauseBtn?.visible ?? false,
+      pauseOverlay: Boolean(this.pauseOverlay),
+      settingsOverlay: Boolean(this.settingsOverlay),
+    };
   }
 
   /** 供 E2E 核验画面台词与当前招式一致 */

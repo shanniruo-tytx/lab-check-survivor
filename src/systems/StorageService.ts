@@ -1,6 +1,15 @@
-/** 版本化本地存档：仅最高纪录、成就与静音设置，无后端/账号 */
+/** 版本化本地存档：最高纪录、成就、音效与操作设置，纯本地无后端/账号 */
+import { CONTROL_DEFAULTS, isControlMode, isJoystickSize, type ControlMode, type JoystickSize } from '../config/controls';
 import { GAME } from '../config/game';
 import { titleFor, type RunSummary } from '../config/quotes';
+
+export interface LeaderEntry {
+  seconds: number;
+  title: string;
+  hits: number;
+  cleared: number;
+  at: number;
+}
 
 export interface SaveData {
   version: 1;
@@ -11,6 +20,9 @@ export interface SaveData {
   runs: number;
   achievements: string[];
   muted: boolean;
+  controlMode: ControlMode;
+  joystickSize: JoystickSize;
+  leaderboard: LeaderEntry[];
 }
 
 const DEFAULT_SAVE: SaveData = {
@@ -22,6 +34,8 @@ const DEFAULT_SAVE: SaveData = {
   runs: 0,
   achievements: [],
   muted: false,
+  ...CONTROL_DEFAULTS,
+  leaderboard: [],
 };
 
 function storage(): Storage | null {
@@ -46,6 +60,10 @@ export class StorageService {
         ...parsed,
         version: 1,
         achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
+        muted: Boolean(parsed.muted),
+        controlMode: isControlMode(parsed.controlMode) ? parsed.controlMode : CONTROL_DEFAULTS.controlMode,
+        joystickSize: isJoystickSize(parsed.joystickSize) ? parsed.joystickSize : CONTROL_DEFAULTS.joystickSize,
+        leaderboard: Array.isArray(parsed.leaderboard) ? parsed.leaderboard.slice(0, 10) : [],
       };
     } catch {
       return { ...DEFAULT_SAVE };
@@ -69,6 +87,14 @@ export class StorageService {
     return data;
   }
 
+  setControls(controlMode: ControlMode, joystickSize: JoystickSize): SaveData {
+    const data = this.load();
+    if (isControlMode(controlMode)) data.controlMode = controlMode;
+    if (isJoystickSize(joystickSize)) data.joystickSize = joystickSize;
+    this.save(data);
+    return data;
+  }
+
   /** 记录一局结果，返回是否刷新最高纪录与更新后的存档 */
   recordRun(summary: RunSummary, newAchievements: string[]): { data: SaveData; isNewBest: boolean } {
     const data = this.load();
@@ -81,6 +107,16 @@ export class StorageService {
       data.bestCleared = summary.cleared;
     }
     data.achievements = [...new Set([...data.achievements, ...newAchievements])];
+    data.leaderboard = [
+      ...data.leaderboard,
+      {
+        seconds: summary.seconds,
+        title: titleFor(summary),
+        hits: summary.hits,
+        cleared: summary.cleared,
+        at: Date.now(),
+      },
+    ].sort((a, b) => b.seconds - a.seconds).slice(0, 10);
     this.save(data);
     return { data, isNewBest };
   }

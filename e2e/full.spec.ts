@@ -96,7 +96,7 @@ test('阶段六：静音设置持久化与成就解锁', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/?seed=303');
   await expect.poll(() => activeScene(page)).toBe('Menu');
-  await clickGame(page, 576, 415); // 切换静音
+  await clickGame(page, 648, 374.4); // 操作设置行「音效：开」切换静音
   const muted = await page.evaluate(() => localStorage.getItem('lab-check-survivor:save:v1'));
   expect(muted).toContain('"muted":true');
 
@@ -119,6 +119,9 @@ test('阶段六：静音设置持久化与成就解锁', async ({ page }) => {
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('lab-check-survivor:save:v1') ?? '{}'));
   expect(saved.bestSeconds).toBeGreaterThanOrEqual(60);
   expect(saved.achievements).toContain('survive_60');
+  expect(saved.leaderboard.length).toBeGreaterThanOrEqual(1);
+  expect(saved.leaderboard[0].seconds).toBeGreaterThanOrEqual(60);
+  expect(saved.leaderboard[0].title).toBeTruthy();
   expect(errors).toEqual([]);
 });
 

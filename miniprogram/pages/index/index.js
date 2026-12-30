@@ -36,6 +36,9 @@ Page({
     this.save = storage.load();
     this.audio.setMuted(this.save.muted);
     this.controlMode = MODES.includes(this.save.controlMode) ? this.save.controlMode : 'floating';
+    this.joystickSize = ['small', 'medium', 'large'].includes(this.save.joystickSize) ? this.save.joystickSize : 'medium';
+    this.settingsBack = 'menu';
+    this.autoPaused = false;
     this.viewW = GAME.WIDTH;
     this.screen = 'menu';
     this.images = {};
@@ -77,6 +80,11 @@ Page({
   },
 
   onHide() {
+    if (this.screen === 'play') {
+      this.screen = 'pause';
+      this.autoPaused = true;
+      this.accumulator = 0;
+    }
     this.stopLoop();
     this.resetJoystick();
   },
@@ -181,6 +189,8 @@ Page({
       shortSide: this.shortSide,
       viewW: this.viewW,
       controlMode: this.controlMode,
+      joystickSize: this.joystickSize,
+      autoPaused: this.autoPaused,
       dpadDirs: Array.from(this.dpadPtrs.values()),
       screen: this.screen,
       snapshot: this.sim.snapshot(),
@@ -350,6 +360,7 @@ Page({
     this.sim.reset();
     this.sim.allowRevive = true;
     this.adPending = false;
+    this.autoPaused = false;
     this.screen = 'play';
     this.accumulator = 0;
     this.fxList = [];
@@ -364,21 +375,52 @@ Page({
 
   toMenu() {
     this.screen = 'menu';
+    this.autoPaused = false;
+    this.resetJoystick();
+  },
+
+  pauseGame(auto) {
+    if (this.screen !== 'play') return;
+    this.screen = 'pause';
+    this.autoPaused = Boolean(auto);
+    this.accumulator = 0;
+    this.resetJoystick();
+  },
+
+  resumeGame() {
+    if (this.screen !== 'pause') return;
+    this.screen = 'play';
+    this.autoPaused = false;
+    this.accumulator = 0;
+    this.lastTime = Date.now();
+  },
+
+  openSettings(back) {
+    this.settingsBack = back || 'menu';
+    this.screen = 'settings';
+    this.resetJoystick();
+  },
+
+  applySetting(action) {
+    if (action.indexOf('mode:') === 0) {
+      this.save = storage.setControlMode(action.slice(5));
+      this.controlMode = this.save.controlMode;
+    } else if (action.indexOf('size:') === 0) {
+      this.save = storage.setJoystickSize(action.slice(5));
+      this.joystickSize = this.save.joystickSize;
+    } else if (action === 'mute') {
+      this.save = storage.setMuted(!this.save.muted);
+      this.audio.setMuted(this.save.muted);
+    }
     this.resetJoystick();
   },
 
   toggleMute() {
-    this.save = storage.setMuted(!this.save.muted);
-    this.audio.setMuted(this.save.muted);
+    this.applySetting('mute');
   },
 
   toggleControlMode() {
-    const next = MODES[(MODES.indexOf(this.controlMode) + 1) % MODES.length];
-    this.save = storage.setControlMode(next);
-    this.controlMode = next;
-    this.resetJoystick();
-    this.banner = `操作方式：${CONTROL_LABELS[next]}`;
-    this.bannerRemain = 1.8;
+    this.openSettings('menu');
   },
 
   requestRevive() {
@@ -453,8 +495,14 @@ Page({
       const action = this.renderer.hitTest(p.x, p.y, this.screen, state);
       if (action) {
         if (action === 'start' || action === 'retry') this.startRun();
-        else if (action === 'mute') this.toggleMute();
+        else if (action === 'mute' || action.indexOf('mode:') === 0 || action.indexOf('size:') === 0) this.applySetting(action);
         else if (action === 'control') this.toggleControlMode();
+        else if (action === 'pause') this.pauseGame(false);
+        else if (action === 'resume') this.resumeGame();
+        else if (action === 'settings') this.openSettings('pause');
+        else if (action === 'settings_back') this.screen = this.settingsBack;
+        else if (action === 'help') this.screen = 'help';
+        else if (action === 'help_back') this.screen = this.settingsBack === 'pause' ? 'pause' : 'menu';
         else if (action === 'menu') this.toMenu();
         else if (action === 'leaderboard') {
           this.leaderboard = leaderboard.loadList();
